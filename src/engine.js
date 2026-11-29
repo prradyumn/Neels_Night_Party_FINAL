@@ -814,7 +814,7 @@ export function say(who, text, opts = {}) {
   lineQ = new Promise((r) => (release = r));
   return prev.then(() => line(who, text, opts)).finally(() => { if (holds) lineBusy--; release(); });
 }
-async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud = true, into = null, onStart, voiceOnly = false } = {}) {
+async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud = true, into = null, card = null, onStart, voiceOnly = false, cut: cutIn = false, stamp = null } = {}) {
   await titleP; // a part's title card is up: the first line waits for it, while the scene gets ready under it
   // voice only (the opening narrator, review 2): no words on screen while its recording plays; a tap anywhere ends it.
   // Without a recording (or if it fails to play) the line is shown as usual
@@ -841,7 +841,13 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   if (c && p) pose(who, p);
   const html = wordify(chipify(text)), holds = needTap || !!auto;
   let box;
-  if (into) {
+  if (card && !into) {
+    // the words are already on a card (a question card, a recap, an example): the speaker says them and the card is
+    // lit while they do. No bubble, so the same sentence is never on screen twice. A tap on the card moves on
+    closeBubble(true);
+    box = el("div", "said", null, {}, html); // not shown: it only paces the line like a bubble would
+    card.classList.add("reading");
+  } else if (into) {
     // the words are written on the board as they are said; the bubble stays away
     closeBubble(true);
     box = el("div", "said", into, {}, html);
@@ -849,9 +855,12 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
     gsap.killTweensOf(bubble);
     bubble.className = "";
     bubble.style.pointerEvents = "auto";
-    bubble.innerHTML = `<div class="txt">${html}</div>` /* no speaker name on the box (Draft 4): the tail shows who speaks */ + `<div class="tail"></div>` + (needTap && settings.autoplay ? `<div class="prog"><i></i></div>` : ""); // no speaker button, no "tap" label (review 2): a tap still moves on
+    bubble.innerHTML = (stamp ? `<div class="kst"><b>${stamp[0]}</b><span>means</span><i>${stamp[1]}</i></div>` : "") + `<div class="txt">${html}</div>` /* no speaker name on the box (Draft 4): the tail shows who speaks */ + `<div class="tail"></div>` + (needTap && settings.autoplay ? `<div class="prog"><i></i></div>` : ""); // no speaker button, no "tap" label (review 2): a tap still moves on
     box = bubble.querySelector(".txt");
     placeBubble(c);
+    // the clue word and its sign stamp in as the hint starts (a kinetic label: the rule in two symbols, not a sentence)
+    const ks = bubble.querySelector(".kst");
+    if (ks && !calm) { gsap.fromTo(ks, { scale: 1.7, rotation: -8, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.45, delay: 0.15, ease: "back.out(2.4)" }); setTimeout(() => sfx("pop"), 250); }
   }
   // a highlighted word (m, d, md, variable, constant) appears in one piece with its coloured box, never as an empty box
   box.querySelectorAll(".cm, .cd, .v, .c").forEach((s) => { s.textContent = s.textContent; s.classList.add("w"); });
@@ -865,8 +874,17 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
     if (c && c.visible) camTo({ x: c.x, y: c.y - c.h * 0.8, s: 1.045, dur: readFor, ease: "sine.inOut", from: who !== lastWho ? { tx: -26 } : undefined });
     else camRest(1);
   }
+  // a cut-in (a mistake or a surprise): the camera moves in close on the speaker, and a beat of quiet comes first
+  let camWas = null;
+  if (cutIn && c && c.visible && !calm) {
+    camWas = { x: cam.ax, y: cam.ay, s: cam.s, tx: cam.tx, ty: cam.ty };
+    camTo({ x: c.x, y: c.y - c.h * 0.72, s: 1.14, dur: 0.45, ease: "power3.out" });
+    await wait(0.35);
+  }
+  // the others on stage listen: a small nod as a new speaker starts
+  if (c && c.visible && who !== lastWho && group && !calm) for (const k in C) if (k !== who && C[k].visible && !gsap.isTweening(C[k].box)) gsap.fromTo(C[k].box, { y: 0 }, { y: 5, duration: 0.16, yoyo: true, repeat: 1, delay: 0.2, ease: "sine.inOut" });
   lastWho = who;
-  if (!into) {
+  if (!into && !card) {
     gsap.fromTo(bubble, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)" });
   }
   onStart && onStart();
@@ -893,7 +911,8 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
     if (holds) { sfx("tap"); cut(); }
   };
   tapLine = myTap;
-  if (into) { into.onpointerdown = (e) => { e.stopPropagation(); myTap(); }; into.dataset.tap = 1; }
+  const tapEl = into || card, tapWas = tapEl && tapEl.onpointerdown;
+  if (tapEl) { tapEl.onpointerdown = (e) => { e.stopPropagation(); myTap(); }; tapEl.dataset.tap = 1; }
   const mySkip = (minAge = 0) => { if (performance.now() - t0 < minAge * 1000) return; reveal.progress(1); cut(); };
   if (holds) skipNow = mySkip;
   if (window.__auto) { reveal.progress(1); await wait(0.35); }
@@ -909,13 +928,15 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   else if (auto) await Promise.race([Promise.all([wait(auto), Promise.race([voice, wait(auto + 1.5)])]), cutP]);
   if (skipNow === mySkip) skipNow = null;
   if (holds && tapLine === myTap) tapLine = null;
-  if (into) { into.onpointerdown = null; reveal.progress(1); }
+  if (tapEl) { tapEl.onpointerdown = tapWas || null; reveal.progress(1); }
+  if (card) card.classList.remove("reading");
+  if (camWas) camTo({ ...camWas, dur: 0.6 }); // back to the framing the scene had before the cut-in
   bubble._stop && bubble._stop();
   bubble._stop = null;
   if (holds) hush();
   if (c) c.box.classList.remove("speaking");
   // the fade-out wins over a fade-in that may still be running (a line ended in its first moments)
-  if (holds && !into) { gsap.killTweensOf(bubble); await gsap.to(bubble, { opacity: 0, y: 0, scale: 1, duration: 0.15 }); bubble.style.pointerEvents = "none"; }
+  if (holds && !into && !card) { gsap.killTweensOf(bubble); await gsap.to(bubble, { opacity: 0, y: 0, scale: 1, duration: 0.15 }); bubble.style.pointerEvents = "none"; }
 }
 // a sum or a plan in a line ("m + d", "3m + 2d", "2 × 6 = 12"): kept on one line, never broken after a sign
 const EXPR = /(^|[\s(])((?:\d*md|\d*[md]|\d+)(?:\s[+−×=-]\s(?:\d*md|\d*[md]|\d+))+)(?=[\s.,!?:)]|$)/g;

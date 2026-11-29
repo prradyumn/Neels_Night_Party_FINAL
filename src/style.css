@@ -28,7 +28,7 @@ img{-webkit-user-drag:none;user-select:none}
    under them: #ui>* above would otherwise switch them back on */
 #ui>.hand,#ui>.popup,#ui>.partTitle,#ui>.starburst,#ui>.starfly,#ui>.ring,#ui>.sealGlow,#ui>.speed,#ui>.board,#ui>.flynum,
 #ui>.dialTip,#ui>.flowArrow,#ui>.pickbar,#ui>.doorTip,#ui>.flash,#ui>.tbub,#ui>.tfriend,#ui>.beam,#ui>.ink,#ui>.mcap,
-#ui>.guess,#ui>.coin,#ui>.sil,#ui>.itemCount,#ui>.dialBadge,#ui>.starburst,#ui>.conf{pointer-events:none}
+#ui>.guess,#ui>.coin,#ui>.sil,#ui>.boardTip,#ui>.itemCount,#ui>.dialBadge,#ui>.starburst,#ui>.conf{pointer-events:none}
 .dim{position:absolute;inset:0;background:#0b0820;pointer-events:none;transition:opacity .8s}
 
 /* characters */
@@ -669,3 +669,18 @@ img{-webkit-user-drag:none;user-select:none}
 .icard{display:inline-flex;align-items:center;justify-content:center;font-style:normal;width:30px;height:40px;border-radius:5px;background:linear-gradient(#fff8e6,#f3dfb0);border:2px solid #d9a440;box-shadow:inset 0 0 0 3px #fff8e6,inset 0 0 0 5px #e9b5ff}
 .card.recap .vcchip{flex:none;width:150px;text-align:center;font-size:26px;font-weight:800;border-radius:16px;padding:6px 0}.card.recap .vcchip.v{background:#ffe28a;color:#4a2c00}.card.recap .vcchip.c{background:#e3e5ee;color:#2c3044}
 .icard::after{content:"♥";font-size:16px;color:#c26bff}
+/* the words are on this card and someone is saying them: the card is lit (still, no looping glow) instead of a bubble */
+.reading{outline:4px solid rgba(255,214,102,.85);outline-offset:6px;border-radius:22px}
+/* a clue word stamped above a hint: "extra" means + (the sign in the tiles' gold) */
+#bubble .kst{display:inline-flex;align-items:center;gap:10px;margin:0 0 8px;padding:4px 14px 4px 12px;border-radius:14px;background:#2a1d55;color:#fff;font-size:26px;font-weight:800;transform-origin:20% 50%}
+#bubble .kst b{color:#ffe28a}
+#bubble .kst span{font-size:18px;font-weight:700;color:#cfc4f5;text-transform:uppercase;letter-spacing:.06em}
+#bubble .kst i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(#ffd76a,#e9a521);color:#4a2b00;font-size:32px;line-height:1;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+/* the plan worked out one step at a time (Part 3): each step slides in after the last */
+.qbox .qplan .step{display:inline-block}
+/* a prompt on the Part 3 board while the child works: text with a shadow, no panel */
+.boardTip{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:30px;font-weight:800;color:#fff6e2;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.6);pointer-events:none}
+/* the magic pot's test: the friends' number put in place of the letter */
+.chip .sv{font-weight:800;padding:0 4px;border-radius:7px;color:#fff}
+.chip .sv.m{background:#7a3fd1}.chip .sv.d{background:#e8742a}
+.chip .wk{font-size:27px;color:#3a2d66;font-weight:800;margin:0 4px}

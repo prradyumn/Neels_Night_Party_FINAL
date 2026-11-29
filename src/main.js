@@ -210,12 +210,11 @@ async function story() {
   await say("maya", "Neel's friends are monsters. So let's use the letter <b>m</b> for the number of monster friends.", { p: "cast" });
   const cap = el("div", "mcap", ui, { left: SX, top: SY + 120 }, `<span class="mtxt">m</span> = number of Neel's monster friends`);
   gsap.from(cap, { y: 14, opacity: 0, duration: 0.4 });
-  await say("maya", "Let's say <b>m</b> monster friends are coming.", { p: "explain" });
-  await say("agni", "But Maya, m is not a number.", { p: "shocked" });
+  // the misconception, said out loud by a friend: the camera cuts in on Agni after a beat of quiet
+  await say("agni", "But Maya, m is not a number.", { p: "shocked", cut: true });
   // m rolls through numbers while Maya says it: m can be 3, 5, 8… and comes back to m
   seal.coin.spin(4, ["3", "5", "8", "m"], 3.4);
   await say("maya", "<b>m</b> is a <span class=v>variable</span> that represents a number. A variable is a number that is not fixed yet. It can change.", { p: "explain" });
-  await say("maya", "When the replies come, we can easily find the exact number of things we need.", { p: "happy" });
   await say("agni", "Hmm! A variable! Let's plan!", { p: "cheer" });
   seal.remove(); gsap.to(cap, { opacity: 0, duration: 0.3, onComplete: () => cap.remove() });
 }
@@ -241,9 +240,11 @@ async function bridge(lines, danceAll = true, recap) {
   setQuiet(false); // the level is done: the full painting comes back
   await trio("trio");
   const rc = recap && card(recap, { left: 40, top: 120, width: recap.includes("rrow") ? 640 : 600 }, "card lesson recap"); // Part 3: clear of the plates
+  const t0 = performance.now();
   if (danceAll) dance(lines[0][0]);
-  for (const [w, t, p] of lines) await say(w, t, { p });
-  if (rc) uiOut(rc);
+  // onCard: the line's words are on the recap card, so it is read from the card (lit) instead of a bubble
+  for (const [w, t, p, onCard] of lines) await say(w, t, { p, card: onCard && rc ? rc : null });
+  if (rc) { const left = 7 - (performance.now() - t0) / 1000; if (left > 0) await wait(left); uiOut(rc); } // time to read the card
   ["neel", "agni", "maya"].forEach((k) => { if (C[k].loop) { C[k].loop = null; pose(k, "idle"); } });
   closeBubble();
 }
@@ -260,7 +261,7 @@ async function part1(start = 1) {
   const lights = img("de_string_lights", $("#Lmid"), { left: 500, top: 0, width: 1000 });
   gsap.from(lights, { y: -200, duration: 0.8, ease: "bounce.out", onComplete: () => lightsUp($("#Lmid"), 500, 0, 1000) });
   setDim(0, 1.2);
-  await bridge([["neel", "Thank you for helping me check my party list."], ["maya", "Great! Now you know that a number that can change is a <span class=v>variable</span>.", "happy"], ["maya", "And a number that stays the same is a <span class=c>constant</span>.", "explain"], ["agni", "Come on! Let's write the party plan!"]], true, RECAP.p1);
+  await bridge([["neel", "Thank you for helping me check my party list."], ["maya", "Great! Now you know that a number that can change is a <span class=v>variable</span>.", "happy", true], ["maya", "And a number that stays the same is a <span class=c>constant</span>.", "explain", true], ["agni", "Come on! Let's write the party plan!"]], true, RECAP.p1);
   hideChecklist();
 }
 async function part2(start = 1) {
@@ -277,7 +278,6 @@ async function part2(start = 1) {
   await bridge([["neel", "Yay! Good job. My party plan is ready!"]], false); // a standing pose: the "happy" one jumps
   // the plan the child wrote, on a scroll; Neel keeps it safe
   const sc = await planScroll();
-  await say("nar", "Well done! Here is Neel's Party Plan.");
   await say("neel", "This is our party plan. I will keep it safe until the replies come!");
   await sc.roll();
   closeBubble();
@@ -293,7 +293,8 @@ async function part3(start = 1) {
   partTitle("PART 3 OF 3", "Neel Decides");
   await runPart3(start);
   setAnswer("");
-  await bridge([["neel", "Yay! Now I know exactly what we need!"], ["agni", "Even when the numbers changed, the plan still worked!"], ["maya", "That is the magic of variables. m and d can be any number.", "celebrate"]], false, RECAP.p3);
+  // "the plan still works" is said once, at the party, where the friends who came show it
+  await bridge([["neel", "Yay! Now I know exactly what we need!"]], false, RECAP.p3);
   hideChecklist();
   await party();
 }

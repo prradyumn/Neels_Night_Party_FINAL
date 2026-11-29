@@ -71,6 +71,15 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
   No speaker names on the dialogue box (Draft 4): the bubble's tail shows who speaks. No "hear again" speaker and no
   "tap" label on any bubble or board (review 2): a tap still moves on. say(..., {voiceOnly: true}) plays a line with no
   words on screen (the opening narrator); without a recording, or if it won't play, the line is shown as usual
+- Dialogue trim (Nov 2026, designer review): one text source at a time. A line whose words are already on a card (the
+  question card in every part, the Part 2 lesson card, the glasses example, the Part 1 recap) is read from that card:
+  say(..., {card: el}) shows no bubble and lights the card (.reading). No bubble stays up once the child can answer
+  (Part 3 prompts are a .boardTip on the board). One praise per right answer: praise() is a cheer sound + pose, Maya's
+  "Correct!" is the only spoken well done. Explanations fade: an item with a `brief` gets it when answered first time,
+  the full `exp` after a slip or while the idea is new. A wrong-3 answer opens "Let's see it together." + exp. Hints that
+  say a clue word ("Extra" means add) get a stamp in the bubble (common.js clueStamp): extra → +. say({cut: true}):
+  camera cut-in with a beat of quiet on a mistake said aloud (Agni's "m is not a number", Neel's md and candles).
+  Listeners nod as a new speaker starts. "The plan still works" is said at the laddoos recount and the party only.
 - Dialogue (engine.js say()): lines are queued, never overlap; busy()/skipLine(); a bubble tap shows the whole line, the
   next tap moves on; into: el writes the words on a board (Part 1 chalkboard); onStart shows a board row with the line
   that says it, never before. partTitle() is not awaited: the part sets up under the card and its first line waits

@@ -1,7 +1,7 @@
 // PART 3 – Neel Decides: the Magic Doors. Replies come through the doors as cards (no guests yet: they come to the
 // party), gold seals crack open to show the numbers, and every right answer puts its things around the party table,
 // where they stay until the party. When m or d changes, the plan is worked out again and the table follows.
-import { qbox, valPills, host, trio, solo, award, afterTitle, setFocus, setFore, gsap, el, img, ui, world, wait, sfx, say, card, popup, playFx, checklist, checkCur, checkDone, pointHand, onTap, closeBubble, farLayer, camRest, camTo, camPt, spotOn, spotOff, toStage, lightPool, lock, W, markRight, markWrong, uiIn } from "./engine.js";
+import { qbox, valPills, host, trio, solo, award, afterTitle, setFocus, setFore, gsap, el, img, ui, world, wait, sfx, say, card, popup, playFx, checklist, checkCur, checkDone, pointHand, onTap, closeBubble, farLayer, camRest, camTo, camPt, spotOn, spotOff, toStage, lightPool, lock, W, markRight, markWrong, uiIn, colorMD } from "./engine.js";
 import { setAnswer } from "./qa.js";
 import { maya, praise, idleWatch, iconRow, planScroll, garland, coin } from "./common.js";
 import { show } from "./part2.js";
@@ -21,15 +21,15 @@ const Q = [
   { name: "Sweets", plan: ["3", "m", "+", "5"], who: "agni", line: "Sweets = 3m + 5. m is 6. How many sweets?", means: "3 sweets for each friend, plus 5 extra for Agni", prep: "sweets", icon: "pr_sweet", ask: "How many sweets?", opts: [18, 41, 23], ans: 23,
     work: "3 × 6 + 5 = 18 + 5 = 23", h1: (v) => `3 × ${v.m} is ${3 * v.m}. "Extra" means add, so add Agni's 5 sweets.`, h2: (v) => `${3 * v.m} + 5. Start at ${3 * v.m} and count on 5.`, inact: (v) => `3 × ${v.m} is ${3 * v.m}. Then add 5.`, pop: "Neel needs 23 sweets.", exp: "3m means 3 × m. Put 6 in place of m: 3 × 6 = 18. Then add Agni's 5 sweets: 18 + 5 = 23 sweets. 3m does not mean 36." },
   { name: "Balloons", plan: ["2", "m", "−", "3"], who: "neel", line: "Balloons = 2m − 3. m is 6. How many balloons are left?", means: "2 balloons for each friend, 3 burst", prep: "balloons", icon: "pr_balloon", ask: "How many balloons are left?", opts: [15, 9, 6], ans: 9,
-    work: "2 × 6 − 3 = 12 − 3 = 9", h1: (v) => `2 × ${v.m} is ${2 * v.m}. "Burst" means take away, so take away the 3 burst balloons.`, h2: (v) => `${2 * v.m} − 3. Start at ${2 * v.m} and count back 3.`, inact: (v) => `2 × ${v.m} is ${2 * v.m}. Then take away 3.`, pop: "Neel has 9 balloons.", exp: "2m is 2 × 6 = 12. Then take away the 3 burst balloons: 12 − 3 = 9 balloons." },
+    work: "2 × 6 − 3 = 12 − 3 = 9", h1: (v) => `2 × ${v.m} is ${2 * v.m}. "Burst" means take away, so take away the 3 burst balloons.`, h2: (v) => `${2 * v.m} − 3. Start at ${2 * v.m} and count back 3.`, inact: (v) => `2 × ${v.m} is ${2 * v.m}. Then take away 3.`, pop: "Neel has 9 balloons.", exp: "2m is 2 × 6 = 12. Then take away the 3 burst balloons: 12 − 3 = 9 balloons.", brief: "2 × 6 = 12, and 12 − 3 = 9 balloons." },
   { name: "Friends in all", plan: ["m", "+", "d"], who: "agni", line: "And 4 of my dragon friends are coming, so d is 4! Friends in all = m + d. How many friends are coming in all?", means: "monster friends plus dragon friends", arrive: { d: 4 }, prep: "friends", icon: "gu_dragon_teal", ask: "How many friends in all?", opts: [10, 24, 2], ans: 10,
     work: "6 + 4 = 10", h1: (v) => `"In all" means add. ${v.m} monster friends and ${v.d} dragon friends: ${v.m} + ${v.d}.`, h2: (v) => `Count all the Yes! cards. Start at ${v.m} and count on ${v.d}.`, inact: (v) => `Work out ${v.m} + ${v.d}.`, pop: "There are 10 friends in all.", exp: "Put 6 in place of m and 4 in place of d: 6 + 4 = 10 friends in all." },
   { name: "Plates", plan: ["m", "+", "d", "+", "1"], who: "maya", line: "Plates = m + d + 1. m is 6 and d is 4. How many plates?", means: "a plate for every friend, plus 1 for Maya", prep: "plates", icon: "pr_plate", ask: "How many plates?", opts: [10, 25, 11], ans: 11,
-    work: "6 + 4 + 1 = 11", h1: (v) => `${v.m} + ${v.d} is ${v.m + v.d}. "Extra" means add: don't forget the 1 extra plate for me.`, h2: (v) => `${v.m + v.d} + 1. Count 1 more.`, inact: () => "Don't forget my extra plate.", pop: "Neel needs 11 plates.", exp: "Put 6 in place of m and 4 in place of d: 6 + 4 + 1 = 11 plates." },
+    work: "6 + 4 + 1 = 11", h1: (v) => `${v.m} + ${v.d} is ${v.m + v.d}. "Extra" means add: don't forget the 1 extra plate for me.`, h2: (v) => `${v.m + v.d} + 1. Count 1 more.`, inact: () => "Don't forget my extra plate.", pop: "Neel needs 11 plates.", exp: "Put 6 in place of m and 4 in place of d: 6 + 4 + 1 = 11 plates.", brief: "6 + 4 + 1 = 11 plates." },
   { name: "Two friends said no", plan: ["6", "−", "2"], change: true, who: "neel", line: "Oh no! 2 of my friends said no. Now how many monster friends are coming?", means: "6 friends were coming, 2 said no", prep: null, icon: "gu_monster_sad", ask: "How many monster friends are coming now?", opts: [8, 4, 6], ans: 4,
     work: "6 − 2 = 4", h1: () => "\"Said no\" means they are not coming. So we take away 2.", h2: () => "6 − 2. Start at 6 and count back 2.", inact: () => "\"Said no\" means take away.", pop: "Now 4 monster friends are coming.", exp: "6 friends were coming. 2 said no, so we take away 2: 6 − 2 = 4. Now m is 4. See? m can change!" },
   { name: "Cushions", plan: ["m", "+", "2", "d"], who: "agni", line: "Now m is 4 and d is 4. Cushions = m + 2d. How many cushions?", means: "1 for each monster, 2 for each dragon", prep: "cushions", icon: "pr_cushion", ask: "How many cushions?", opts: [12, 10, 16], ans: 12,
-    work: "4 + 2 × 4 = 4 + 8 = 12", h1: (v) => `2 × ${v.d} is ${2 * v.d}. Now add m, which is ${v.m}.`, h2: (v) => `${v.m} + ${2 * v.d}. Start at ${2 * v.d} and count on ${v.m}.`, inact: (v) => `2 × ${v.d} is ${2 * v.d}. Then add ${v.m}.`, pop: "Neel needs 12 cushions.", exp: "2d is 2 × 4 = 8. Add m: 4 + 8 = 12 cushions." },
+    work: "4 + 2 × 4 = 4 + 8 = 12", h1: (v) => `2 × ${v.d} is ${2 * v.d}. Now add m, which is ${v.m}.`, h2: (v) => `${v.m} + ${2 * v.d}. Start at ${2 * v.d} and count on ${v.m}.`, inact: (v) => `2 × ${v.d} is ${2 * v.d}. Then add ${v.m}.`, pop: "Neel needs 12 cushions.", exp: "2d is 2 × 4 = 8. Add m: 4 + 8 = 12 cushions.", brief: "2 × 4 = 8, and 4 + 8 = 12 cushions." },
   { name: "Laddoos", plan: ["3", "m", "+", "2", "d"], who: "agni", line: "Yay! 3 more dragon friends said yes. Now d is 4 + 3 = 7, and m is still 4. Laddoos = 3m + 2d. How many laddoos?", means: "3 for each monster, 2 for each dragon", arrive: { d: 3 }, prep: "laddoos", icon: "pr_laddoo", ask: "How many laddoos?", opts: [20, 16, 26], ans: 26,
     work: "3 × 4 + 2 × 7 = 12 + 14 = 26", h1: (v) => `3 × ${v.m} is ${3 * v.m}, and 2 × ${v.d} is ${2 * v.d}. "Total" means add, so add them.`, h2: (v) => `${3 * v.m} + ${2 * v.d}: ${tens(3 * v.m, 2 * v.d)}.`, inact: (v) => `Add ${3 * v.m} and ${2 * v.d}.`, pop: "Neel needs 26 laddoos.", exp: "3m is 3 × 4 = 12. 2d is 2 × 7 = 14. Add them: 12 + 14 = 26 laddoos. The plan still works, even when the numbers change!" },
 ];
@@ -236,8 +236,15 @@ function repliesMini(on) {
 }
 /** a count tag stays while its question is on; at the next question the older tags go (the things stay) */
 const hideTags = () => Object.values(groups).forEach((g) => g.tag && gsap.to(g.tag, { autoAlpha: 0, duration: 0.4 }));
-/** a prompt beside the speaker that stays up while the child works (not read aloud) */
-const prompt = (t) => host.cur && say(host.cur, t, { wait: false, voice: false });
+/** a prompt on the board while the child works (not read aloud): text with a shadow over the answer gems, never a
+ *  speech bubble, so no bubble stays up once the child can answer */
+let tipEl = null;
+function prompt(t) {
+  tipOff();
+  tipEl = el("div", "boardTip", ui, { left: PICK.cx, top: PICK.top - 58 }, colorMD(t));
+  uiIn(tipEl);
+}
+function tipOff() { if (!tipEl) return; const t = tipEl; tipEl = null; gsap.to(t, { opacity: 0, duration: 0.2, onComplete: () => t.remove() }); }
 /** the things standing in front of a door fade back while it is knocked on, so the child can see the door to tap.
  *  Returns a function that brings them back */
 const DOORZ = 1.22; // how close the camera comes to a knocking door
@@ -436,10 +443,9 @@ export async function runPart3(start = 1) {
     trio("trioTable");
     await afterTitle();
     const ir = iconRow(Q);
-    await say("nar", "The replies are coming in! Let's find the exact number of things we need.");
-    ir.remove();
     QB.show("The replies are here!");
     await say("neel", "The replies are here! 6 monster friends are coming.", { p: "happy" });
+    ir.remove();
     await knockDoor(0, "m", 6);
     QB.show("6 monster friends said yes!");
     // the party plan from Part 2 comes out again, then stays open at the side
@@ -453,8 +459,7 @@ export async function runPart3(start = 1) {
     solo("table");
     await scroll.dock({ left: 1205, top: 14 }); // the top-right corner (no star counter there)
     const ex = card(`<div class="tag">Maya explains</div><p>Glasses: ${show(["2", "m"])}</p><p>Put 6 in place of <span class="mtxt">m</span>: 2 × 6 = <b>12</b></p>`, { left: 470, top: 30, width: 680 }, "card lesson");
-    await maya("For example, glasses: 2 for each friend is 2m. Put 6 in place of m: 2 × 6 = 12 glasses.", "explain");
-    await maya("Now you try! Find the exact number of each thing on the plan.", "happy");
+    await maya("For example, glasses: 2 for each friend is 2m. Put 6 in place of m: 2 × 6 = 12 glasses.", "explain", undefined, { card: ex }); // the card shows it
     await gsap.to(ex, { opacity: 0, duration: 0.3 }); ex.remove();
     gsap.to(QB.box, { opacity: 1, duration: 0.3 });
   }
@@ -471,7 +476,7 @@ export async function runPart3(start = 1) {
     if (q.arrive?.d) {
       bar.innerHTML = ""; uses = "d"; drawVals();
       QB.show(q.arrive.d === 4 ? "Someone is knocking!" : "More knocking!");
-      await say("agni", q.arrive.d === 4 ? "Listen! Someone is knocking!" : "More knocking! Who is it?", { p: "shocked" });
+      await say("agni", q.arrive.d === 4 ? "Listen! Someone is knocking!" : "More knocking! Who is it?", { p: "shocked", card: QB.box });
       await knockDoor(2, "d", q.arrive.d);
     }
     if (q.change) {
@@ -488,13 +493,14 @@ export async function runPart3(start = 1) {
     renderPlan(q);
     if (q.change) bar.insertAdjacentHTML("beforeend", EQ_Q);
     gsap.fromTo(bar, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" });
-    if (q.who === "maya") await maya(q.line, "explain");
-    else await say(q.who, q.line);
+    // the plan, the numbers and the question are on the card: the line is read from it, no bubble
+    if (q.who === "maya") await maya(q.line, "explain", undefined, { card: QB.box });
+    else await say(q.who, q.line, { card: QB.box });
     const iw = idleWatch(16, async () => { await maya("Take your time. " + q.inact(vals), "hint"); });
     if (!q.change) {
       prompt(uses.length > 1 ? "Tap m and d to see the numbers!" : `Tap ${uses} to see the number!`);
       await crackSeals();
-      closeBubble(); // the seal prompt is done: it does not stay in the bubble
+      tipOff(); // the seal prompt is done
       gsap.to(valBox, { autoAlpha: 0, duration: 0.3 }); // the numbers are in the bar now
       bar.insertAdjacentHTML("beforeend", EQ_Q);
     }
@@ -505,7 +511,7 @@ export async function runPart3(start = 1) {
       iw.open();
       const [v, l] = await pick();
       iw.pause();
-      closeBubble(); // the question prompt goes as soon as the child answers
+      tipOff(); // the question prompt goes as soon as the child answers
       const ok = v === q.ans;
       if (ok) { markRight(l); break; }
       tooFew(q, v);
@@ -522,19 +528,30 @@ export async function runPart3(start = 1) {
         const good = ls[q.opts.indexOf(q.ans)];
         good.classList.add("answer");
         pointHand(parseFloat(good.style.left) + 50, parseFloat(good.style.top) + 60, 2);
-        await maya(`Let's see the answer together. The answer is ${q.ans}. ` + q.exp, "explain");
+        await maya("Let's see it together. " + q.exp, "explain"); // the right gem is lit
         break;
       }
     }
     iw.stop();
+    tipOff();
     ls.forEach((l) => gsap.to(l, { scale: 0, duration: 0.25, onComplete: () => l.remove() }));
     gsap.to(panel, { opacity: 0, duration: 0.25, onComplete: () => panel.remove() });
     closeBubble();
     // the whole working, with the item's name, on the board
     const head = q.change ? `<span class="lm">m</span>` : `<span class="item">${q.name}</span>`;
-    bar.innerHTML = `${head}<span class="lo">&thinsp;=&thinsp;</span><span class="ln work">${q.work.replace(/= (\d+)$/, '= <span style="color:#ffe066">$1</span>')}</span>`;
-    gsap.fromTo(bar, { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "back.out(2)" });
+    // the working comes one step at a time, each one simpler than the last: 3 × 6 + 5, then 18 + 5, then 23
+    const steps = q.work.split(" = ");
+    bar.innerHTML = `${head}<span class="lo">&thinsp;=&thinsp;</span><span class="ln work"></span>`;
+    const wk = bar.querySelector(".work");
     sfx("good");
+    for (const [i, st] of steps.entries()) {
+      const last = i === steps.length - 1;
+      const sp = el("span", "step", wk, {}, (i ? "&nbsp;=&nbsp;" : "") + (last ? `<span style="color:#ffe066">${st}</span>` : st));
+      gsap.fromTo(sp, { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" });
+      if (i) sfx("chalk");
+      if (!last) await wait(0.55);
+    }
+    gsap.fromTo(bar, { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "back.out(2)" });
     playFx("collect", PICK.cx, 330, { palette: "gold", scale: 3, parent: ui });
     QB.sub(`<span class="win">${q.pop} ✓</span>`);
     await award(tries, PICK.cx, 420, 3);
@@ -560,7 +577,7 @@ export async function runPart3(start = 1) {
     // even when the numbers change!" (the plates and cushions follow d = 7). No extra lines
     let re = null; // the recount finishes before the next question tidies the table
     const recount = q.arrive?.d === 3 ? () => (re = rework()) : undefined;
-    if (tries < 3) { await praise(PRAISE[qi]); await maya("Correct! " + q.exp, "happy", recount); }
+    if (tries < 3) { await praise(PRAISE[qi]); await maya("Correct! " + (q.brief && !tries ? q.brief : q.exp), "happy", recount); }
     else if (recount) recount();
     await re;
     if (q.change) {

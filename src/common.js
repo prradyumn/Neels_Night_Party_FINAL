@@ -9,15 +9,21 @@ export function sideChars(spot = "game") {
 export async function mayaIn(p = "explain") { await hostSwap("maya"); pose("maya", p); }
 export async function mayaOut() {}
 // say() swaps the speaker in inside its queue, so Maya never steps on stage while someone else is still talking
-export const maya = (text, p = "explain", onStart) => say("maya", text, { p, onStart });
-// the script gives each question its praise: "agni:yes" = Agni says "Yes! That is right."
-const PRAISE = { yes: "Yes! That is right.", super: "Super! You got it right.", great: "Great job! That is correct.", well: "Well done! You got it." };
+// a hint or an explanation that names a clue word ("Extra" means add) gets that rule stamped over the words: "extra" → +
+const CLUE = /"(each|extra|broke|burst|said no|in all|total)" means (add|multiply|take away)/i;
+const SIGN = { add: "+", multiply: "×", "take away": "−" };
+export function clueStamp(text) { const m = text.replace(/<[^>]+>/g, "").match(CLUE); return m ? [m[1].toLowerCase(), SIGN[m[2].toLowerCase()]] : null; }
+export const maya = (text, p = "explain", onStart, opts = {}) => say("maya", text, { p, onStart, stamp: clueStamp(text), ...opts });
+// the script gives each question its praise cue: "agni:yes" = Agni cheers
 const ROTATE = ["agni:yes", "neel:super", "agni:great", "neel:well"];
 let pi = 0;
+// one praise per right answer: Maya's "Correct!" says it. The friend named in the script cheers without words (the
+// spoken "Super! You got it right." before it was a second well done, and a line the child had to wait through)
 export async function praise(cue = ROTATE[pi++ % ROTATE.length]) {
-  const [who, key] = cue.split(":"), line = PRAISE[key];
+  const [who] = cue.split(":");
   sfx("cheer");
-  await say(who, line, { wait: false, auto: 1.1, p: who === "agni" ? "cheer" : "happy" });
+  react(who, who === "agni" ? "cheer" : "happy");
+  await wait(0.5);
 }
 /** "Take your time" nudges. They only count down while the answer controls are open (open()) and nobody is speaking.
  *  The controls stay usable during a nudge;

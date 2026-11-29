@@ -33,12 +33,12 @@ function calls(file) {
 }
 
 // Part 1: the speaker's line, Maya's explanation, hints, the answer shown, nudges
-const ANS1 = { v: "Variable (it can change)", c: "Constant (it stays the same)" };
 const ITEMS1 = table("part1.js", "ITEMS");
 for (const it of ITEMS1) {
   add(it.who, it.line);
   add("maya", "Correct! " + it.exp);
-  add("maya", `Let's see the answer together. The answer is ${ANS1[it.ans]}. ` + it.exp);
+  if (it.brief) add("maya", "Correct! " + it.brief);
+  add("maya", "Let's see it together. " + it.exp);
   add("maya", "Not yet. Try again. " + it.h1);
   // the second clue reads the dial (2 to 8) and the value Maya turns it to: every one is recorded.
   // Keep in step with part1.js liveClue.
@@ -46,7 +46,7 @@ for (const it of ITEMS1) {
     let b = a <= 5 ? a + 3 : a - 3;
     if (it.ans === "v" && it.f(a) === it.f(b)) b = it.f(a) === it.f(2) ? 8 : 2;
     add("maya", it === ITEMS1[0] ? `It was ${a} friends. Now it is ${b} friends. Did the number change?`
-      : `When ${a} friends come, ${it.there(it.f(a))}. When ${b} friends come, ${it.there(it.f(b), it.ans === "c")}. Did the number change?`);
+      : `${a} friends: ${it.there(it.f(a))}. ${b} friends: ${it.there(it.f(b), it.ans === "c")}. Did it change?`);
   }
   add("maya", it.inact + " Turn the dial.");
   add("maya", "Take your time. " + it.inact + " Tap Variable or Constant.");
@@ -56,10 +56,11 @@ for (const q of table("part2.js", "Q")) {
   if (q.beat || q.example) continue;
   add(q.who, q.line);
   add("maya", "Correct! " + q.exp);
+  if (q.brief) add("maya", "Correct! " + q.brief);
   add("maya", "Take your time. " + q.inact);
   add("maya", "Not yet. Try again. " + q.h1);
   if (q.h2) add("maya", "Not yet. Try again. " + q.h2);
-  add("maya", `Let's see the answer together. The answer is ${q.ans}. ` + q.exp);
+  add("maya", "Let's see it together. " + q.exp);
 }
 // Part 3: the hints are worked from the values m and d have at that question
 const P3V = [{ m: 6, d: 0 }, { m: 6, d: 0 }, { m: 6, d: 0 }, { m: 6, d: 4 }, { m: 6, d: 4 }, { m: 6, d: 4 }, { m: 4, d: 4 }, { m: 4, d: 7 }];
@@ -67,10 +68,11 @@ for (const [i, q] of table("part3.js", "Q", { tens: (a, b) => `${a - (a % 10)} +
   const v = P3V[i];
   add(q.who, q.line);
   add("maya", "Correct! " + q.exp);
+  if (q.brief) add("maya", "Correct! " + q.brief);
   add("maya", "Take your time. " + q.inact(v));
   add("maya", "Not yet. Try again. " + q.h1(v));
   add("maya", "Not yet. Try again. " + q.h2(v));
-  add("maya", `Let's see the answer together. The answer is ${q.ans}. ` + q.exp);
+  add("maya", "Let's see it together. " + q.exp);
 }
 add("agni", "Listen! Someone is knocking!");
 add("agni", "More knocking! Who is it?");
