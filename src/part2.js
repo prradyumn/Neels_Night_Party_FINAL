@@ -1,52 +1,63 @@
 // PART 2 – Write the Party Plan: the Spell Cauldron. Brew a spell (expression) from orbs; the cauldron test-runs it.
-import { qbox, colorMD, award, actionZone, azTip, afterTitle, host, SPOTS, solo, trio, pose, setFore, gsap, el, img, ui, world, wait, sfx, say, card, playFx, checklist, checkCur, checkDone, pointHand, onTap, react, C, closeBubble, button, camFocus, camTo, camPt, groundShadow, lightPool, lock, busy, markRight, markWrong } from "./engine.js";
+import { qbox, colorMD, award, actionZone, azTip, afterTitle, host, SPOTS, solo, trio, pose, setFore, gsap, el, img, ui, world, wait, sfx, say, card, playFx, checklist, checkCur, checkDone, pointHand, onTap, react, C, closeBubble, button, camFocus, camTo, camPt, groundShadow, lightPool, lock, busy, markRight, markWrong, uiOut } from "./engine.js";
 import { setAnswer } from "./qa.js";
-import { sideChars, maya, praise, idleWatch, iconRow } from "./common.js";
+import { sideChars, maya, cheer, idleWatch, iconRow } from "./common.js";
 
 // a small two-row table for the first questions: friends 1, 2, 3, m and what each needs
 const tbl = (label, cells) => `<table class="qtab"><tr><th>Friends</th><td>1</td><td>2</td><td>3</td><td>m</td></tr><tr><th>${label}</th>${cells.map((c) => `<td>${c}</td>`).join("")}<td>?</td></tr></table>`;
 // sub: the word problem, on the card for the whole question (the spoken line goes when its bubble closes).
 // vals: the letters and numbers on the shelf. Every question also gets all three signs + − ×, so the signs on offer
 // never give the answer away
+// The dialogue sheet (Dec 2026): h1 is said after "Not yet. Try again. " (the bubble shows "Oh oh! Try again.");
+// h2 is said after "Try again. " (h2pre: another opener) and the bubble shows h2Show; exp is said after "Let's see the
+// answer together. " while a hand walks the child through the right tiles, and after "Correct! " (expShow: the bubble
+// shows it too, otherwise Maya says it while the plan glows); idleShow: the nudge has a bubble
 const Q = [
   { name: "Chairs", vals: ["m", "1", "2"], sub: "One chair for each friend, and 1 extra chair for Neel. How many chairs?" + tbl("Chairs", ["1 + 1", "2 + 1", "3 + 1"]), who: "neel", line: "Chairs: one chair for each friend, and 1 extra chair for me. How many chairs?",
     icon: "pr_chair", f: (m) => m + 1, sol: ["m", "+", "1"], tests: [[1], [2], [3]], ans: "m + 1",
-    h1: "Look at the table. What do we add to the number of friends each time?", h2: "\"Extra\" means add. For m friends, it is m and 1 more.", inact: "Look at the table. What do we always add?",
+    h1: "Look at the table. What do we add to the number of friends each time?", h2: "\"Extra\" means add. For m friends, it is m and 1 more.", h2Show: "\"Extra\" means add. So, m + 1", inact: "Look at the table. What do we always add?",
     exp: "One chair for each friend is m chairs. 1 extra chair for Neel means add 1. So the chairs are <b>m + 1</b>.", pop: "The chairs are m + 1." },
   { name: "Sweets", vals: ["m", "3", "5"], sub: "Each friend gets 3 sweets, and Agni gets 5 extra sweets. How many sweets for m friends?" + tbl("Sweets", ["1 × 3 + 5 = 8", "2 × 3 + 5 = 11", "3 × 3 + 5 = 14"]), who: "agni", line: "Sweets: each friend gets 3 sweets, and I get 5 extra sweets. How many sweets do we need for m friends?",
     icon: "pr_sweet", f: (m) => 3 * m + 5, sol: ["3", "m", "+", "5"], tests: [[1], [2], [3]], ans: "3m + 5",
-    h1: "Look at the table. Each time, we multiply the number of friends by 3, and then we add Agni's 5 sweets.", h2: "\"Each\" means multiply, so m friends get 3m sweets. \"Extra\" means add, so we add Agni's 5 sweets.", inact: "First multiply by 3, then add Agni's 5 sweets.",
+    h1: "Look at the table. Each time, we multiply the number of friends by 3, and then we add Agni's 5 sweets.", h2: "\"Each\" means multiply, so m friends get 3m sweets. \"Extra\" means add, so we add Agni's 5 sweets.", h2Show: "\"Each\" means multiply, so m friends get 3m sweets. \"Extra\" means add: 3m + 5", inact: "First multiply m by 3, then add Agni's 5 sweets.",
     exp: "Each friend gets 3 sweets, so that is m × 3, which we write as 3m. Agni gets 5 extra sweets, and \"extra\" means add. So the sweets are <b>3m + 5</b>.", pop: "The sweets are 3m + 5." },
   { name: "Cups", vals: ["m", "2", "1"], sub: "One cup for each friend. Neel broke 2 cups. How many cups are left?", who: "agni", line: "Cups: one cup for each friend. Oops! Neel broke 2 cups. How many cups are left?",
     icon: "pr_cup_broken", f: (m) => m - 2, sol: ["m", "−", "2"], tests: [[3], [4], [5]], ans: "m − 2",
-    h1: "Neel had one cup for each friend, so m cups. Then 2 cups broke.", h2: "\"Broke\" means take away: broken cups are gone. If there were 10 cups and 2 broke, 10 − 2 = 8 cups are left.", inact: "2 cups broke. Do we add or take away?",
-    exp: "There was one cup for each friend, so m cups. 2 cups broke, so we take away 2. Now there are <b>m − 2</b> cups.", pop: "The cups are m − 2." },
+    h1: "Neel had one cup for each friend, so m cups. Then 2 cups broke.", h2: "\"Broke\" means take away: broken cups are gone. If there were m cups and 2 broke, m − 2 cups are left.", h2Show: "\"Broke\" means take away: m − 2", inact: "2 cups broke. Do we add or take away?",
+    exp: "There was one cup for each friend, so m cups. 2 cups broke, so we take away 2. Now there are <b>m − 2</b> cups.", expShow: true, pop: "The cups are m − 2." },
   { name: "Candles", vals: ["m", "4", "1"], sub: "4 candles for each friend. Neel wrote 4 + m. Is he right?", who: "neel", line: "Candles: 4 candles for each friend. I wrote 4 + m. Am I right?",
     icon: "pr_candle", f: (m) => 4 * m, sol: ["4", "m"], pre: ["4", "+", "m"], tests: [[1], [2], [3]], ans: "No, it is 4m",
-    h1: "4 candles for each friend. Does \"each\" mean add or multiply?", h2: "\"Each\" means multiply. Try 5 friends. 4 + 5 = 9 candles. But 4 candles for each of 5 friends is 4 × 5 = 20 candles. Which one is right?", inact: "4 for each friend. Add or multiply?",
-    exp: "4 candles for each friend means we multiply 4 by the number of friends. That is 4 × m, which we write as <b>4m</b>. So Neel is not right.", pop: "The candles are 4m." },
+    h1: "4 candles for each friend. Does \"each\" mean add or multiply?", h1Show: null,
+    h2: "\"Each\" means multiply. Try for 5 friends. 4 + 5 = 9 candles. But 4 candles for each of 5 friends is 4 × 5 = 20 candles. Which one is right?", h2pre: "Not yet. Try again. ",
+    h2Show: "\"Each\" means multiply. Try for 5 friends:\nAdding: 4 + 5 = 9 candles.\nBut 4 candles for each of 5 friends is 4 × 5 = 20 candles.\nWhich one is right? 4 + m or 4m?", inact: "4 for each friend. Add or multiply?", idleShow: true,
+    exp: "4 candles for each friend means we multiply 4 by the number of friends. That is 4 × m, which we write as <b>4m</b>. So Neel is not right.", expShow: true,
+    w3Show: "The answer is No, it is 4m. 4 candles for each friend means we multiply 4 by the number of friends. That is 4 × m, which we write as 4m. So Neel is not right.", pop: "The candles are 4m." },
   { name: "Balloons", vals: ["m", "2", "3"], sub: "2 balloons for each friend. 3 balloons burst. How many balloons are left?", who: "agni", line: "Balloons: 2 balloons for each friend. Oops! 3 balloons burst. How many balloons are left?",
     icon: "pr_balloon", f: (m) => 2 * m - 3, sol: ["2", "m", "−", "3"], tests: [[2], [3], [4]], ans: "2m − 3",
-    h1: "Do it in two steps. First, balloons for the friends: 2 for each friend.", h2: "2 for each friend is 2m. Then 3 balloons burst. \"Burst\" means take away, so we take away 3.", inact: "First the friends' balloons, then take away the burst balloons.",
-    exp: "First, 2 balloons for each friend is 2 × m, which we write as 2m. Then 3 balloons burst. Burst balloons are gone, so we take away 3. So we have <b>2m − 3</b> balloons.", brief: "2 for each friend is 2m. 3 burst, so we take away 3: <b>2m − 3</b>.", pop: "The balloons are 2m − 3." },
+    h1: "Do it in two steps. First, balloons for the friends: 2 for each friend.", h2: "2 for each friend is 2m. Then 3 balloons burst. \"Burst\" means take away, so we take away 3.", h2Show: "2 for each friend is 2m. Then 3 balloons burst. \"Burst\" means take away, so 2m − 3", inact: "First the friends' balloons, then take away the burst balloons.",
+    exp: "First, 2 balloons for each friend is 2 × m, which we write as 2m. Then 3 balloons burst. Burst balloons are gone, so we take away 3. So we have <b>2m − 3</b> balloons.", pop: "The balloons are 2m − 3." },
   { beat: true },
   { example: true },
   { name: "Plates", vals: ["m", "d", "1"], sub: "One plate for each friend, and 1 extra plate for Maya. How many plates?", who: "neel", line: "Plates: one plate for each friend, and 1 extra plate for Maya. How many plates?",
     icon: "pr_plate", f: (m, d) => m + d + 1, sol: ["m", "+", "d", "+", "1"], tests: [[1, 1], [2, 1], [2, 3]], ans: "m + d + 1",
-    h1: "First, one plate for each friend. All the friends are m + d.", h2: "\"Extra\" means add. Add 1 plate for me.", inact: "One plate for each friend, and 1 extra for me.",
-    exp: "One plate for each friend is m + d plates. 1 extra plate for me means add 1. So the plates are <b>m + d + 1</b>.", pop: "The plates are m + d + 1." },
+    h1: "First, one plate for each friend. All the friends are m + d.", h2: "\"Extra\" means add. Add 1 plate for me.", h2pre: "Not yet. Try again. ", h2Show: "\"Extra\" means add. Add 1 plate for me: m + d + 1", inact: "One plate for each friend, and 1 extra for me.",
+    exp: "One plate for each friend is m + d plates. 1 extra plate for me means add 1. So the plates are <b>m + d + 1</b>.", expShow: true, pop: "The plates are m + d + 1." },
   { name: "Cushions", vals: ["m", "d", "2", "1"], sub: "Each monster needs 1 cushion. Each dragon needs 2 cushions. How many cushions in all?", who: "agni", line: "Cushions: each monster needs 1 cushion. Dragons are big, so each dragon needs 2 cushions. How many cushions in all?",
     icon: "pr_cushion", f: (m, d) => m + 2 * d, sol: ["m", "+", "2", "d"], tests: [[1, 1], [2, 1], [2, 3]], ans: "m + 2d",
-    h1: "Monster cushions: 1 for each monster is m. Dragon cushions: 2 for each dragon.", h2: "2 for each dragon is 2d. \"In all\" means add m and 2d.", inact: "1 cushion for each monster, 2 for each dragon.",
-    exp: "Monsters need m cushions. Dragons need 2 × d = 2d cushions. \"In all\" means add. So the cushions are <b>m + 2d</b>.", brief: "m for the monsters, 2d for the dragons, and we add: <b>m + 2d</b>.", pop: "The cushions are m + 2d." },
+    h1: "Monster cushions: 1 for each monster is m. Dragon cushions: 2 for each dragon.", h2: "1 cushion for each monster is m and 2 for each dragon is 2d. \"In all\" means add m and 2d.", h2Show: "1 for each monster is m and 2 for each dragon is 2d. \"In all\" means add: m + 2d", inact: "1 cushion for each monster, 2 for each dragon.",
+    exp: "Monsters need m cushions. Dragons need 2 × d = 2d cushions. \"In all\" means add. So the cushions are <b>m + 2d</b>.", pop: "The cushions are m + 2d." },
   { name: "Laddoos", vals: ["m", "d", "3", "2"], sub: "Each monster gets 3 laddoos and each dragon gets 2 laddoos. How many laddoos in total?", who: "neel", line: "Laddoos: each monster gets 3 laddoos and each dragon gets 2 laddoos. How many laddoos in total?",
     icon: "pr_laddoo", f: (m, d) => 3 * m + 2 * d, sol: ["3", "m", "+", "2", "d"], tests: [[1, 1], [2, 1], [2, 3]], ans: "3m + 2d",
-    h1: "Monster laddoos: 3 for each monster is 3m.", h2: "Dragon laddoos: 2 for each dragon is 2d. \"Total\" means add.", inact: "3 for each monster, 2 for each dragon. \"Total\" means add.",
-    exp: "Monsters get 3m laddoos. Dragons get 2d laddoos. \"Total\" means add. So the laddoos are <b>3m + 2d</b>.", brief: "3m for the monsters, 2d for the dragons, and we add: <b>3m + 2d</b>.", pop: "The laddoos are 3m + 2d." },
-  { duel: true, name: "Neel's shortcut", sub: "Neel thinks 3m + 2d is the same as 5md. Is he right?", who: "neel", line: "I think 3m + 2d is the same as 5md. Am I right?",
+    h1: "Monster laddoos: 3 for each monster is 3m and 2 for each dragon is 2d.", h2: "Monster laddoos: 3 for each monster is 3m and Dragon laddoos: 2 for each dragon is 2d. \"Total\" means add.",
+    h2Show: "\"Total\" means add.\nMonster laddoos = 3 for each monster = 3m\nDragon laddoos = 2 for each dragon = 2d\nTotal laddoos = 3m + 2d", inact: "3 for each monster, 2 for each dragon. \"Total\" means add.",
+    exp: "Monsters get 3m laddoos. Dragons get 2d laddoos. \"Total\" means add. So the laddoos are <b>3m + 2d</b>.", pop: "The laddoos are 3m + 2d." },
+  { duel: true, name: "Neel's shortcut", sub: "3m + 2d = 5md?<br>Is he right?", who: "neel", line: "I think 3m + 2d is the same as 5md. Am I right?",
     icon: "pr_laddoo", f: (m, d) => 3 * m + 2 * d, pre: ["5", "m", "d"], tests: [[1, 1], [2, 1], [2, 3]], ans: "No, not the same",
-    h1: "m is the number of monsters. d is the number of dragons. Are they the same thing?", h2: "Look at the magic pot. With 2 monsters and 1 dragon, 3m + 2d gives 8, but 5md gives 10. Are they the same?", inact: "Are m and d the same number?",
-    exp: "m and d are different numbers, so we cannot join 3m and 2d together. <b>3m + 2d</b> is already as short as it can be. So Neel is not right.", pop: "You caught Neel's mistake. 3m + 2d is not 5md." },
+    h1: "m is the number of monsters. d is the number of dragons. Are they the same thing?", h1Show: "Try again. Is m = d ?",
+    h2: "Look at the magic pot. With 2 monsters and 1 dragon, 3m + 2d gives 8, but 5md gives 10. Are they the same?", h2pre: "Not yet. Try again. ", h2Show: "With 2 monsters and 1 dragon, 3m + 2d gives 8, but 5md gives 10. Are they the same?",
+    inact: "Do m and d represent the same number?", idleShow: true,
+    w3: "The answer is No, not the same. m and d are different numbers, so we cannot join 3m and 2d together. 3m + 2d is already as short as it can be. So Neel is not right.", w3Show: "No.\n3m + 2d ≠ 5md.\nNeel is not right.",
+    exp: "m and d are different numbers, so we cannot join 3m and 2d together. <b>3m + 2d</b> is already as short as it can be. So Neel is not right.", pop: "3m + 2d ≠ 5md." },
 ];
 // who praises each right answer (from the script)
 const PRAISE = ["agni:yes", "neel:super", "neel:great", "agni:well", "neel:yes", "agni:great", "neel:well", "agni:yes", "agni:super"];
@@ -154,6 +165,39 @@ function addToken(t, o) {
   tokens.push(t);
   render();
   gsap.fromTo(bar.lastElementChild, { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" });
+  if (guideNow && guideNow.t === t) guideNow.done();
+}
+// the third wrong try (the dialogue sheet): a hand points at each tile of the right plan in turn, and only that tile is
+// awake until it is tapped; then the hand points at Check until it is tapped
+let guideNow = null;
+async function guide(q) {
+  edited(); clearFlies();
+  tokens = []; render();
+  lock(tray, false); lock(undoBtn); azTip("Tap the tile the hand shows");
+  const all = Object.values(orbs);
+  all.forEach((x) => x.classList.remove("glow"));
+  for (const t of q.sol) {
+    const o = orbs[t];
+    all.forEach((x) => lock(x, x !== o));
+    o.classList.add("glow");
+    const h = await pointHand(parseFloat(o.style.left) + 50, parseFloat(o.style.top) + 55, 0);
+    await new Promise((r) => (guideNow = { t, done: r }));
+    guideNow = null;
+    o.classList.remove("glow");
+    gsap.to(h, { opacity: 0, duration: 0.2, onComplete: () => h.remove() });
+  }
+  // only Check is awake now (it sits in the tray, so the tiles and the undo key sleep one by one, not the tray)
+  all.forEach((x) => lock(x));
+  azTip("Tap Check");
+  brewBtn.disabled = false; brewBtn.classList.add("pulse");
+  const h = await pointHand(1395, 852, 0);
+  await new Promise((r) => (brewBtn.onpointerdown = (e) => { e.stopPropagation(); brewBtn.onpointerdown = null; r(); }));
+  brewBtn.classList.remove("pulse");
+  gsap.to(h, { opacity: 0, duration: 0.2, onComplete: () => h.remove() });
+  lock(tray);
+  all.forEach((x) => lock(x, false));
+  lock(undoBtn, false);
+  azTip("");
 }
 function buildScene() {
   sideChars();
@@ -316,8 +360,8 @@ async function beat() {
     addD();
     playFx("cast", CX, 420, { palette: "gold", scale: 2 });
     c = card(`<p><img src="assets/gu_monster_green.webp"> <span class="mtxt">m</span> = number of Neel's monster friends</p><p><img src="assets/gu_dragon_teal.webp"> <span class="dtxt">d</span> = number of Agni's dragon friends</p>`, { left: 470, top: 14, width: 760 }, "card lesson defs");
-  });
-  await wait(1.8); // the two letters stay up a moment after she has said them
+  }, { show: "" }); // said aloud; the d and the card show it
+  await maya("And don't forget me. I will need 1 extra of some things too!", "happy");
   await gsap.to(c, { opacity: 0, duration: 0.3 }); c.remove();
 }
 // m + d or md? Neel asks, Maya checks with real numbers. The board appears with Maya's first line, and each row
@@ -330,15 +374,20 @@ async function example() {
     const r = el("p", cls, c, {}, h); gsap.from(r, { y: 10, opacity: 0, duration: 0.35 }); sfx("chalk"); return r;
   };
   const pics = (k, n) => Array.from({ length: n }, () => `<img src="assets/${k}.webp">`).join("");
-  const line = (text, p, onStart) => say("maya", text, { p, onStart });
-  await say("neel", "Maya, m monster friends and d dragon friends are coming. How many friends are coming in all? Can I write md?", { p: "unsure", cut: true });
-  await line("Let's check with real numbers. Let's say 3 monsters and 2 dragons come.", "explain", () => row(`${pics("gu_monster_green", 3)} <b>+</b> ${pics("gu_dragon_teal", 2)}`, "pics"));
+  const line = (text, p, onStart, o = {}) => say("maya", text, { p, onStart, ...o });
+  // Neel's question is on the card as he asks it (the dialogue sheet)
+  row(colorMD(`Total number of monster and dragon friends = ${MD} ?`), "big");
+  await say("neel", "Maya, m monster friends and d dragon friends are coming. How many friends are coming in all? Can I write md?", { p: "unsure", cut: true, card: c });
+  await line("Let's check with real numbers. Let's say 3 monsters and 2 dragons come.", "explain", () => row(`${pics("gu_monster_green", 3)} <b>+</b> ${pics("gu_dragon_teal", 2)}`, "pics"), { show: "Let's say 3 monsters and 2 dragons come." });
   row(`Count them: 3 + 2 = 5 friends`);
   await wait(0.8);
-  await line("\"In all\" means we put the two groups together, so we add. m monsters and d dragons make m + d friends.", "cast", () => row(colorMD("m + d = 3 + 2 = 5 friends ✓"), "ok"));
+  row(colorMD("\"In all\" means \"add\".<br>m monsters and d dragons make m + d friends."));
+  await line("\"In all\" means we put the two groups together, so we add. m monsters and d dragons make m + d friends.", "cast", null, { card: c });
+  row(colorMD("Total number of friends = m + d ✓"), "ok");
+  await wait(0.6);
   await line("Remember, when a letter sits right next to another letter or a number, it means multiply. So md means m × d.", "explain", () => row(`${MD} = ${colorMD("m × d")} = 3 × 2 = 6 ✗`, "no"));
   await say("neel", "Oh! md gives 6, but only 5 friends came. So md is wrong here.", { p: "oops", cut: true });
-  // the rule, on the board: it says what Maya's last line used to say
+  await line("Yes! When we put two groups together, we add, so we write m + d. We write md only when we multiply m by d.", "explain");
   const last = row(colorMD("Friends in all = m + d"), "big");
   sfx("good");
   gsap.fromTo(last, { scale: 1 }, { scale: 1.08, yoyo: true, repeat: 3, duration: 0.35 });
@@ -351,13 +400,13 @@ async function example() {
 async function tutorial() {
   await afterTitle();
   const ir = iconRow(Q.filter((q) => q.icon), 330); // under the narrator's bubble, never behind it
-  await say("nar", "Let's write Neel's party plan!");
+  await say("nar", "Maya and Agni have made a list of things they need for the party, but the replies have still not come, so nobody knows how many friends are coming. Let's help Maya and Agni find the exact number of things they need.", { show: "Help Maya and Agni find the number of things in the party list!" });
   ir.remove();
   const t = card(`<div class="tag">Maya explains</div><h2>Number of sweets</h2><table class="ttab"><tr><th>Number of friends</th><th>Sweets</th></tr><tr><td>1</td><td>1 × 2 = 2</td></tr><tr><td>2</td><td>2 × 2 = 4</td></tr><tr><td>3</td><td>3 × 2 = 6</td></tr></table>`, { left: 470, top: 14, width: 760 }, "card lesson");
-  await maya("We have to write a plan for m monster friends. Let me show you how. For example, let's find the number of sweets. Each friend gets 2 sweets.", "explain");
-  // the general row (m friends, m × 2 = 2m) and the rule come with Maya's line that says them
-  // the rule is written on the card as Maya says it: the card is lit, no bubble
-  await say("maya", "For m friends, it is m × 2. We write it in short as 2m. A number next to a letter means multiply.", { p: "cast", card: t, onStart: () => {
+  // the card comes as Maya starts, and her words are read from it
+  await maya("We have to write a plan for m monster friends. Let me show you how. For example, let's find the number of sweets. Each friend gets 2 sweets. If 1 friend is coming, we need 1 multiply by 2, 2 sweets, if 2 friends come, we need 2 multiply by 2, 4 sweets.", "explain", null, { card: t });
+  // the general row (m friends, m × 2 = 2m) and the rule come with Maya's line that says them (a bubble: the sheet)
+  await say("maya", "For m friends, it is m × 2. We write it in short as 2m. A number next to a letter means multiply.", { p: "cast", onStart: () => {
     const tr = el("tr", "mrow", t.querySelector("tbody") || t.querySelector("table"), {}, colorMD("<td>m</td><td>m × 2 = <b>2m</b></td>"));
     gsap.fromTo(tr, { opacity: 0 }, { opacity: 1, duration: 0.4 }); sfx("chalk");
     const rule = el("p", "rule", t, {}, colorMD("2m means 2 × m: <b>a number next to a letter means multiply</b>"));
@@ -365,14 +414,20 @@ async function tutorial() {
   } });
   // no word clues card or list (Draft 4): Maya says the clue word in her hint when it helps
   await wait(1.2); // a moment to look at the finished card
-  gsap.to(t, { opacity: 0, duration: 0.3, onComplete: () => t.remove() });
-  // the spell bar and the first question's orbs are on screen (asleep) while Maya talks about them
+  await gsap.to(t, { opacity: 0, duration: 0.3, onComplete: () => t.remove() });
+  const wt = card(`<h2>Write the plan</h2>`, { left: 800, top: 40, translate: "-50% 0" }, "card lesson wtitle");
+  await maya("Let's write the plan!", "cast", null, { card: wt });
+  uiOut(wt);
+  // the spell bar and the first question's tiles are on screen (asleep) while Maya talks about them
   setTray(Q[0].vals);
   gsap.to([tray, bar], { opacity: 1, duration: 0.4 }); // not the question card yet: it has no question
   actionZone(true);
   shelf(false);
-  // the party plan, written as spells: the cauldron tries each one with different numbers of friends
-  await maya("Tap the tiles to write the plan, then tap <b>Check</b>. The magic pot will test it with different numbers of friends.", "explain");
+  await maya("Let's write each plan with numbers and letters. The magic pot will test it with different numbers of friends.", "explain", null, { show: "" });
+  // a hand shows the tiles, then Check, as Maya says it
+  await maya("Tap the tiles to write the plan. Then tap Check and the magic pot will test it.", "explain", () => {
+    pointHand(parseFloat(orbs.m.style.left) + 50, parseFloat(orbs.m.style.top) + 55, 2.2).then(() => pointHand(1395, 852, 2.2));
+  }, { show: "" });
 }
 
 export async function runPart2(start = 1) {
@@ -407,7 +462,7 @@ export async function runPart2(start = 1) {
     // the very first question: a hand shows the first tap
     if (qi === 0 && !tokens.length && orbs.m && tray.classList.contains("wave")) pointHand(parseFloat(orbs.m.style.left) + 50, parseFloat(orbs.m.style.top) + 55, 2.4);
     let tries = 0, solved = false, testedPre = false, revealed = false;
-    const iw = idleWatch(18, () => maya("Take your time. " + q.inact, "hint"));
+    const iw = idleWatch(18, () => maya("Take your time. " + q.inact, "hint", null, q.idleShow ? {} : { show: "" }));
     iw.open();
     const brewTap = () => new Promise((r) => (brewBtn.onpointerdown = (e) => { e.stopPropagation(); brewBtn.onpointerdown = null; r(); }));
     if (q.duel) {
@@ -416,7 +471,7 @@ export async function runPart2(start = 1) {
       iw.pause(); shelf(false);
       brewBtn.classList.remove("pulse");
       await testRun(compile(tokens), q);
-      await say("neel", "Hmm… it worked for 1 and 1. But not for the others!", { p: "unsure", cut: true });
+      await wait(0.8);
       brewBtn.disabled = true;
       gsap.set(brewBtn, { autoAlpha: 0 }); // only the two choices in the panel
       azTip("Is 3m + 2d the same as 5md?");
@@ -434,8 +489,9 @@ export async function runPart2(start = 1) {
         tries++; react("neel", "oops");
         // the wrong button stays where it is, with the orange mark on it while Maya helps
         const unmark = markWrong(yes);
-        if (tries < 3) await maya("Not yet. Try again. " + (tries === 1 ? q.h1 : q.h2), "hint");
-        else { no.classList.add("answer"); pointHand(1290 + 60, 760 + 30, 2); await maya("Let's see it together. " + q.exp, "explain"); revealed = solved = true; }
+        if (tries === 1) await maya("Not yet. Try again. " + q.h1, "hint", null, { show: q.h1Show });
+        else if (tries === 2) await maya(q.h2pre + q.h2, "hint", null, { show: q.h2Show });
+        else { no.classList.add("answer"); pointHand(1290 + 60, 760 + 30, 2.4); await maya(q.w3, "explain", null, { show: q.w3Show }); revealed = solved = true; }
         unmark();
       }
       yes.remove(); no.remove();
@@ -459,19 +515,19 @@ export async function runPart2(start = 1) {
         const ok = (await testRun(fn, q)) && same(fn, q.f);
         if (ok) { markRight(bar, 2); solved = true; await wait(2); break; } // the green ticks stay up for a moment before the praise
         barMark = markWrong(bar, false); // the cauldron has already buzzed; goes as soon as the spell is changed (edited)
-        if (q.pre && !testedPre) { testedPre = true; await say("neel", "Oh no! My plan gives the wrong number of candles!", { p: "oops", cut: true }); tokens = []; render(); tipNow = "Tap the tiles, then Check"; shelf(true); iw.open(); continue; }
+        // Neel's plan was tested and the pot shows it is wrong: the slot is cleared for the child's own plan
+        if (q.pre && !testedPre) { testedPre = true; await wait(1.2); tokens = []; render(); tipNow = "Tap the tiles, then Check"; shelf(true); iw.open(); continue; }
         tries++;
-        if (tries === 1) await maya("Not yet. Try again. " + q.h1, "hint");
-        else if (tries === 2) { await maya("Not yet. Try again. " + q.h2, "hint"); q.sol.forEach((t) => orbs[t]?.classList.add("glow")); }
+        if (tries === 1) await maya("Not yet. Try again. " + q.h1, "hint", null, { show: q.h1Show === null ? undefined : q.h1Show || "Oh oh! Try again." });
+        else if (tries === 2) { await maya((q.h2pre || "Try again. ") + q.h2, "hint", null, { show: q.h2Show }); q.sol.forEach((t) => orbs[t]?.classList.add("glow")); }
         else {
           revealed = true;
-          // as Maya starts the answer, the red results go and the right spell is in the slot
-          await maya("Let's see it together. " + q.exp, "explain", () => {
-            edited(); clearFlies();
-            tokens = [...q.sol]; render();
-            gsap.fromTo(bar, { scale: 1.12, boxShadow: "0 0 40px #7dffa8" }, { scale: 1, boxShadow: "0 0 0px #7dffa8", duration: 0.8 });
-          });
+          // Maya says the answer (voice only), then a hand walks the child through the right tiles and Check
+          edited(); clearFlies(); tokens = []; render();
+          await maya("Let's see the answer together. " + q.exp, "explain", null, { show: q.w3Show || "" });
+          await guide(q);
           await testRun(compile(tokens), q); // and the cauldron shows it works
+          markRight(bar, 2);
           await wait(2);
           solved = true;
           break;
@@ -492,10 +548,18 @@ export async function runPart2(start = 1) {
     edited(); // the test results make way for the plan being written
     // the plan writes itself and the stars fly while the friends already say well done: no silent wait
     const shown = spellWorks(q.duel ? {} : q);
-    QB.sub(`<span class="win">${q.pop} ✓</span>`);
+    if (!q.duel) QB.sub(`<span class="win">${q.pop} ✓</span>`);
     const stars = award(tries, CX + 40, 560, 2);
-    // the whole reason the first times (and after a slip), then the rule in short: the card keeps the full sentence
-    if (!revealed) { await praise(PRAISE[qi]); await maya("Correct! " + (q.brief && !tries ? q.brief : q.exp), "happy"); }
+    // the friend's praise is said aloud, then Maya's "Correct!" with the reason while the plan glows (the dialogue sheet).
+    // Not after the third try: the child has just been shown it
+    if (!revealed && q.duel) {
+      await cheer(PRAISE[qi], { show: "Super! You got it right. You caught Neel's mistake. 3m + 2d is not 5md. ✓" });
+      QB.sub(`<span class="win">${q.pop}</span>`);
+      await maya("Correct! " + q.exp, "happy", null, { card: QB.box });
+    } else if (!revealed) {
+      await cheer(PRAISE[qi]);
+      await maya("Correct! " + q.exp, "happy", () => gsap.fromTo(bar, { boxShadow: "0 0 40px #7dffa8" }, { boxShadow: "0 0 0px #7dffa8", duration: 3, ease: "power1.in" }), q.expShow ? {} : { show: "" });
+    }
     await Promise.all([shown, stars]);
     checkDone(qi++);
     edited();

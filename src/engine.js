@@ -814,7 +814,7 @@ export function say(who, text, opts = {}) {
   lineQ = new Promise((r) => (release = r));
   return prev.then(() => line(who, text, opts)).finally(() => { if (holds) lineBusy--; release(); });
 }
-async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud = true, into = null, card = null, onStart, voiceOnly = false, cut: cutIn = false, stamp = null } = {}) {
+async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud = true, into = null, card = null, onStart, voiceOnly = false, cut: cutIn = false, stamp = null, show } = {}) {
   await titleP; // a part's title card is up: the first line waits for it, while the scene gets ready under it
   // voice only (the opening narrator, review 2): no words on screen while its recording plays; a tap anywhere ends it.
   // Without a recording (or if it fails to play) the line is shown as usual
@@ -839,14 +839,20 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   const group = !host.on || !!host.spot.pair || !!host.spot.seats;
   for (const k in C) { C[k].box.classList.remove("speaking"); C[k].box.classList.toggle("quiet", !!(c && c.visible) && group && k !== who && C[k].visible); }
   if (c && p) pose(who, p);
-  const html = wordify(chipify(text)), holds = needTap || !!auto;
+  // show (the dialogue sheet's column F): what is on screen when it differs from what is said (column E).
+  // show: "" = nothing on screen, the speaker just says it; a string = that shorter text in the bubble ("\n" breaks a line).
+  // With the voice switched off a said-only line is shown as usual, so nothing is lost
+  if (show === "" && !settings.voice) show = undefined;
+  const shown = show === undefined ? text : show, silent = show === "";
+  const html = wordify(chipify(String(shown).replace(/\n/g, "<br>"))), holds = needTap || !!auto;
+  if (stamp && /means/i.test(shown)) stamp = null; // the bubble already says the rule
   let box;
-  if (card && !into) {
+  if ((card || silent) && !into) {
     // the words are already on a card (a question card, a recap, an example): the speaker says them and the card is
     // lit while they do. No bubble, so the same sentence is never on screen twice. A tap on the card moves on
     closeBubble(true);
     box = el("div", "said", null, {}, html); // not shown: it only paces the line like a bubble would
-    card.classList.add("reading");
+    if (card) card.classList.add("reading");
   } else if (into) {
     // the words are written on the board as they are said; the bubble stays away
     closeBubble(true);
@@ -867,7 +873,8 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   box.querySelectorAll(".cmd").forEach((s) => { s.innerHTML = `<b class="m">m</b><b class="d">d</b>`; s.classList.add("w"); });
   // a new speaker gives a small hop (squash and stretch from the feet)
   if (c && c.visible && who !== lastWho && !calm) { const sx = c.flip ? -1 : 1; gsap.fromTo(c.box, { scaleY: 0.93, scaleX: sx * 1.05 }, { scaleY: 1, scaleX: sx, duration: 0.45, ease: "back.out(3)" }); }
-  const wordEls = [...box.querySelectorAll(".w")], words = wordEls.map((w) => w.textContent), n = Math.max(1, words.length);
+  const wordEls = [...box.querySelectorAll(".w")], words = wordEls.map((w) => w.textContent);
+  const n = Math.max(1, show === undefined ? words.length : text.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length); // paced by what is said
   const readFor = Math.max(PACE.minRead, n / PACE.wps + PACE.extra);
   // story camera: push in slowly about the speaker's head for the length of the line; a new speaker also gets a dolly
   if (host.on && host.spot === SPOTS.story) {
@@ -884,7 +891,7 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   // the others on stage listen: a small nod as a new speaker starts
   if (c && c.visible && who !== lastWho && group && !calm) for (const k in C) if (k !== who && C[k].visible && !gsap.isTweening(C[k].box)) gsap.fromTo(C[k].box, { y: 0 }, { y: 5, duration: 0.16, yoyo: true, repeat: 1, delay: 0.2, ease: "sine.inOut" });
   lastWho = who;
-  if (!into && !card) {
+  if (!into && !card && !silent) {
     gsap.fromTo(bubble, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2)" });
   }
   onStart && onStart();
@@ -892,16 +899,16 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   const stag = into ? Math.max(0.05, (readFor * 0.8) / n) : Math.min(PACE.stagger, PACE.revealMax / n);
   const reveal = gsap.fromTo(wordEls, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.16, stagger: stag, ease: "power1.out" });
   const total = (n - 1) * stag + 0.16;
-  const onWord = (i) => { const q = Math.min(1, (i * stag + 0.16) / total); if (q > reveal.progress()) reveal.progress(q); };
+  const onWord = show !== undefined ? null : (i) => { const q = Math.min(1, (i * stag + 0.16) / total); if (q > reveal.progress()) reveal.progress(q); };
   let voice = Promise.resolve(false);
   if (c && c.visible) {
     c.box.classList.add("speaking");
     talk(who, true);
     const stopTalk = () => talk(who, false);
-    voice = aloud ? speak(text, who, { words, onWord }) : Promise.resolve(false);
+    voice = aloud ? speak(text, who, { words: show === undefined ? words : undefined, onWord }) : Promise.resolve(false);
     voice.then((ok) => { if (!ok) setTimeout(stopTalk, Math.min(2600, 600 + text.length * 38)); else stopTalk(); });
     bubble._stop = stopTalk;
-  } else voice = aloud ? speak(text, who, { words, onWord }) : Promise.resolve(false);
+  } else voice = aloud ? speak(text, who, { words: show === undefined ? words : undefined, onWord }) : Promise.resolve(false);
   // a tap while the words are still coming shows the whole line; the next tap moves on
   let cut = null;
   const cutP = new Promise((r) => (cut = r)), t0 = performance.now();
@@ -936,7 +943,7 @@ async function line(who, text, { p, wait: needTap = true, auto = 0, voice: aloud
   if (holds) hush();
   if (c) c.box.classList.remove("speaking");
   // the fade-out wins over a fade-in that may still be running (a line ended in its first moments)
-  if (holds && !into && !card) { gsap.killTweensOf(bubble); await gsap.to(bubble, { opacity: 0, y: 0, scale: 1, duration: 0.15 }); bubble.style.pointerEvents = "none"; }
+  if (holds && !into && !card && !silent) { gsap.killTweensOf(bubble); await gsap.to(bubble, { opacity: 0, y: 0, scale: 1, duration: 0.15 }); bubble.style.pointerEvents = "none"; }
 }
 // a sum or a plan in a line ("m + d", "3m + 2d", "2 × 6 = 12"): kept on one line, never broken after a sign
 const EXPR = /(^|[\s(])((?:\d*md|\d*[md]|\d+)(?:\s[+−×=-]\s(?:\d*md|\d*[md]|\d+))+)(?=[\s.,!?:)]|$)/g;
@@ -991,8 +998,9 @@ export async function popup(html, dur = 1.6, top, left, cls = "popup") {
 // Not waited for: the part builds its scene under the card, and its first line waits until the card has gone
 let titleP = Promise.resolve();
 export const afterTitle = () => titleP;
-export function partTitle(k, t) { return (titleP = showTitle(k, t)); }
-async function showTitle(k, t) {
+// vo: the title said aloud by the narrator while the card is up (the dialogue sheet: "Let's work on Neel's party list")
+export function partTitle(k, t, vo) { return (titleP = showTitle(k, t, vo)); }
+async function showTitle(k, t, vo) {
   const letters = [...t].map((ch) => `<span class="ch">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
   const d = el("div", "partTitle", ui, {}, `<div class="k">${k}</div><div class="t">${letters}</div><svg class="ul" viewBox="0 0 600 40" width="600" height="40"><path d="M14 26Q150 6 300 22T586 16" pathLength="1"/></svg>`);
   sfx("magic");
@@ -1001,7 +1009,8 @@ async function showTitle(k, t) {
     .from(d.querySelector(".k"), { scaleX: 0, duration: 0.35, ease: "back.out(1.6)" })
     .from(d.querySelectorAll(".ch"), { y: -70, opacity: 0, rotation: () => gsap.utils.random(-25, 25), duration: 0.4, stagger: 0.025, ease: "back.out(2.2)" }, 0.12)
     .fromTo(d.querySelector(".ul path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, "-=0.25");
-  await wait(PACE.titleHold);
+  const said = vo && !window.__auto ? speak(vo, "nar") : null;
+  await Promise.all([wait(PACE.titleHold), said && Promise.race([said, wait(6)])]);
   await gsap.to(d, { opacity: 0, scale: 1.15, duration: 0.3 });
   d.remove();
 }

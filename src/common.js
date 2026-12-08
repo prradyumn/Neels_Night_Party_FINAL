@@ -17,13 +17,21 @@ export const maya = (text, p = "explain", onStart, opts = {}) => say("maya", tex
 // the script gives each question its praise cue: "agni:yes" = Agni cheers
 const ROTATE = ["agni:yes", "neel:super", "agni:great", "neel:well"];
 let pi = 0;
-// one praise per right answer: Maya's "Correct!" says it. The friend named in the script cheers without words (the
-// spoken "Super! You got it right." before it was a second well done, and a line the child had to wait through)
+// the friend named in the script cheers (a sound and a pose); cheer() also says the praise line (the dialogue sheet,
+// Dec 2026: the friends' praise is spoken again)
 export async function praise(cue = ROTATE[pi++ % ROTATE.length]) {
   const [who] = cue.split(":");
   sfx("cheer");
   react(who, who === "agni" ? "cheer" : "happy");
   await wait(0.5);
+}
+export const PRAISE_LINE = { yes: "Yes! That is right.", super: "Super! You got it right.", great: "Great job! That is correct.", well: "Well done! You got it." };
+/** the cheer and the praise line said aloud. more: words said after it ("We will need 7 chairs!"); show: what the
+ *  bubble shows when it differs ("" = no bubble) */
+export async function cheer(cue, { more = "", show } = {}) {
+  const [who, k] = cue.split(":");
+  await praise(cue);
+  await say(who, PRAISE_LINE[k] + (more ? " " + more : ""), { p: who === "agni" ? "cheer" : "happy", show });
 }
 /** "Take your time" nudges. They only count down while the answer controls are open (open()) and nobody is speaking.
  *  The controls stay usable during a nudge;

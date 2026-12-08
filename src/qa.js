@@ -61,7 +61,7 @@ function open() {
   row(j, "Title", "title"); row(j, "Story intro", "story"); row(j, "House map", "map");
   row(j, "Part 1 · Neel's Party List", "p1", 8);
   row(j, "Part 2 · Write the Party Plan", "p2", 9);
-  row(j, "Part 3 · Neel Decides", "p3", 8);
+  row(j, "Part 3 · Final Arrangements", "p3", 7);
   row(j, "The party (end of Part 3)", "party");
   const off = el("button", "qab wide", panel, {}, "Turn QA mode off");
   off.onpointerdown = (e) => { e.stopPropagation(); qa.on = false; save(); apply(); close(); if (/^#qa-/.test(location.hash)) history.replaceState(null, "", location.pathname); };

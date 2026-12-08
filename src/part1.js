@@ -4,31 +4,51 @@ import { qbox, award, actionZone, azTip, afterTitle, setFore, gsap, el, img, ui,
 import { setAnswer } from "./qa.js";
 import { sideChars, maya, praise, idleWatch } from "./common.js";
 
+// The dialogue sheet (Dec 2026): line = what the speaker says as the card shows the question; h1 = wrong 1 (said after
+// "Not yet. Try again. ", the bubble shows only "Try again."); there = how wrong 2 says one dial value ("When 4 friends
+// come, there is 1 big cake."); w3 = wrong 3, said while the right button glows (the bubble shows it only for Q1);
+// right = the friend's praise, said aloud (rightShow: what the bubble shows, "" = no bubble); pop = the card after the answer
 const ITEMS = [
-  { name: "Number of friends", sub: "The replies have not come yet.", icon: "gu_monster_green", f: (n) => n, there: (n) => `${n} friends`, ans: "v", who: "neel", line: "Number of friends coming to the party.",
-    h1: "Do we know yet how many friends will come?",
-    exp: "The replies have not come yet, so the number of friends can change. So the number of friends is a <span class=v>variable</span>.", pop: "The number of friends is a <b>variable</b>.", inact: "Have the replies come yet?" },
-  { name: "Number of cakes", sub: "1 big cake", icon: "pr_cake", f: () => 1, there: (n, s) => `${s ? "still " : ""}1 big cake`, ans: "c", who: "neel", line: "Number of cakes. I will cut one big cake, no matter how many friends come.",
-    h1: "Listen again: one big cake, no matter how many friends come.",
-    exp: "There is always 1 big cake, no matter how many friends come. So the number of cakes is a <span class=c>constant</span>.", pop: "The number of cakes is a <b>constant</b>.", inact: "One big cake for everyone." },
-  { name: "Number of plates", sub: "one plate for each friend", icon: "pr_plate", f: (n) => n, there: (n) => `${n} plates`, ans: "v", who: "agni", line: "Number of plates. One plate for each friend.",
+  { name: "Number of friends coming to the party", sub: "", icon: "gu_monster_green", f: (n) => n, ans: "v", who: "neel", line: "Number of friends coming to the party.",
+    h1: "Do we know yet how many friends will come?", h1Show: "Not yet. Try again",
+    w3: "Let's see the answer together. The replies have not come yet, so the number of friends is unknown. The answer is Variable (it can change).", w3Show: true,
+    right: "Yes! That is right. The replies have not come yet, so, the number of friends is unknown.", rightShow: "",
+    pop: "The number of friends is a <b>variable</b>.", inact: "Have the replies come yet?" },
+  { name: "Number of cakes", sub: "1 big cake", icon: "pr_cake", f: () => 1, there: (n, s) => `there is ${s ? "still " : ""}1 big cake`, ask: "Did the number of cakes change?", ans: "c", who: "neel", line: "Number of cakes. I will cut one big cake, no matter how many friends come.",
+    h1: "Listen: one big cake, no matter how many friends come.",
+    w3: "The answer is Constant. There is always 1 big cake, no matter how many friends come. So the number of cakes is a constant.",
+    right: "Super! You got it right.",
+    pop: "The number of cakes is a <b>constant</b>.", inact: "One big cake for everyone." },
+  { name: "Number of plates", sub: "one plate for each friend", icon: "pr_plate", f: (n) => n, there: (n) => `Neel needs ${n} plates`, ans: "v", who: "agni", line: "Number of plates. One plate for each friend.",
     h1: "If more friends come, do we need more plates?",
-    exp: "One plate for each friend. If the number of friends changes, the plates change too. So the number of plates is a <span class=v>variable</span>.", pop: "The number of plates is a <b>variable</b>.", inact: "One plate for each friend." },
-  { name: "Number of lamps in the hall", sub: "6 lamps in the hall", icon: "pr_lamp", f: () => 6, there: (n, s) => `${s ? "still " : ""}6 lamps`, ans: "c", who: "agni", line: "Number of lamps in the hall. The hall has 6 lamps.",
+    w3: "The answer is Variable (it can change). One plate for each friend. If the number of friends changes, the number of plates changes too. So the number of plates is a variable.",
+    right: "Great job! That is correct. One plate for each friend. If the number of friends changes, the number of plates changes too.", rightShow: "Great job! That is correct.",
+    pop: "The number of plates is a <b>variable</b>.", inact: "One plate for each friend." },
+  { name: "Number of lamps in the hall", sub: "6 lamps in the hall", icon: "pr_lamp", f: () => 6, there: (n, s) => `there are ${s ? "still " : ""}6 lamps in the hall`, ans: "c", who: "agni", line: "Number of lamps in the hall. The hall has 6 lamps.",
     h1: "Does the hall get more lamps when more friends come?",
-    exp: "The hall always has 6 lamps. It does not depend on the number of friends. So the number of lamps is a <span class=c>constant</span>.", brief: "The hall always has 6 lamps. So it is a <span class=c>constant</span>.", pop: "The number of lamps is a <b>constant</b>.", inact: "Does the hall get more lamps?" },
-  { name: "Number of sweets in one box", sub: "every box has 10 sweets", icon: "pr_sweet", f: () => 10, there: (n, s) => `${s ? "still " : ""}10 sweets in a box`, ans: "c", who: "neel", line: "Number of sweets in one box. Every box has 10 sweets.",
+    w3: "The answer is Constant (it stays the same). The hall always has 6 lamps. It does not depend on the number of friends. So the number of lamps is a constant.",
+    right: "Well done! You got it.",
+    pop: "The number of lamps is a <b>constant</b>.", inact: "Does the hall get more lamps?" },
+  { name: "Number of sweets in one box", sub: "every box has 10 sweets", icon: "pr_sweet", f: () => 10, there: (n, s) => `there are ${s ? "still " : ""}10 sweets in a box`, ans: "c", who: "neel", line: "Number of sweets in one box. Every box has 10 sweets.",
     h1: "Listen again: every box has 10 sweets.",
-    exp: "Every box has 10 sweets. It never changes. So the number of sweets in a box is a <span class=c>constant</span>.", brief: "Every box has 10 sweets. So it is a <span class=c>constant</span>.", pop: "The number of sweets in a box is a <b>constant</b>.", inact: "Every box has 10 sweets." },
-  { name: "Number of boxes of sweets", sub: "enough boxes for all friends", icon: "pr_sweet_box", f: (n) => Math.ceil(n / 5), there: (n) => (n === 1 ? "1 box" : `${n} boxes`), ans: "v", who: "neel", line: "Number of boxes of sweets. I need enough sweets for all my friends.",
+    w3: "The answer is Constant (it stays the same). Every box has 10 sweets. It never changes. So the number of sweets in a box is a constant.",
+    right: "Yes! That is right.",
+    pop: "The number of sweets in a box is a <b>constant</b>.", inact: "Every box has 10 sweets." },
+  { name: "Number of boxes of sweets", sub: "enough boxes for all friends", icon: "pr_sweet_box", f: (n) => Math.ceil(n / 5), there: (n) => `Neel needs ${n === 1 ? "1 box" : `${n} boxes`}`, ans: "v", who: "neel", line: "Number of boxes of sweets. I need enough sweets for all my friends.",
     h1: "More friends need more sweets. Do they need more boxes?",
-    exp: "If more friends come, Neel needs more boxes. So the number of boxes is a <span class=v>variable</span>.", brief: "More friends need more boxes. So it is a <span class=v>variable</span>.", pop: "The number of boxes of sweets is a <b>variable</b>.", inact: "More friends, more boxes?" },
-  { name: "Number of balloons on the door", sub: "10 balloons on the door", icon: "pr_balloon", f: () => 10, there: (n, s) => `${s ? "still " : ""}10 balloons on the door`, ans: "c", who: "agni", line: "Number of balloons on the door. Neel puts 10 balloons on the door to decorate it.",
+    w3: "The answer is Variable (it can change). If more friends come, Neel needs more boxes. So the number of boxes is a variable.",
+    right: "Super! You got it right.",
+    pop: "The number of boxes of sweets is a <b>variable</b>.", inact: "More friends, more boxes?" },
+  { name: "Number of balloons on the door", sub: "10 balloons on the door", icon: "pr_balloon", f: () => 10, there: (n, s) => `there are ${s ? "still " : ""}10 balloons on the door`, ans: "c", who: "agni", line: "Number of balloons on the door. Neel puts 10 balloons on the door to decorate it.",
     h1: "These balloons are only for the door. Do they depend on the number of friends?",
-    exp: "The door always gets 10 balloons. They do not depend on the number of friends. So this number is a <span class=c>constant</span>.", brief: "The door always gets 10 balloons. So it is a <span class=c>constant</span>.", pop: "The number of balloons on the door is a <b>constant</b>.", inact: "These balloons are only for the door." },
-  { name: "Number of balloons to give away", sub: "one balloon for each friend", icon: "pr_balloon", hue: 140, f: (n) => n, there: (n) => `${n} balloons to give away`, ans: "v", who: "maya", line: "Number of balloons to give away. Neel gives one balloon to each friend.",
+    w3: "The answer is Constant (it stays the same). The door will have 10 balloons, no matter how many friends are coming.",
+    right: "Great job! That is correct.",
+    pop: "The number of balloons on the door is a <b>constant</b>.", inact: "These balloons are only for the door." },
+  { name: "Number of balloons to give away", sub: "one balloon for each friend", icon: "pr_balloon", hue: 140, f: (n) => n, there: (n) => `Neel gives away ${n} balloons`, ans: "v", who: "maya", line: "Number of balloons to give away. Neel gives one balloon to each friend.",
     h1: "Now the balloons are for the friends. One for each friend.",
-    exp: "One balloon for each friend. If the friends change, these balloons change. So this number is a <span class=v>variable</span>. Same balloons, but a different use!", pop: "The number of balloons to give away is a <b>variable</b>.", inact: "One balloon for each friend." },
+    w3: "The answer is Variable (it can change). One balloon for each friend. More friends, more balloons needed. Same balloons, but a different use!",
+    right: "Well done! You got it.",
+    pop: "The number of balloons to give away is a <b>variable</b>.", inact: "One balloon for each friend." },
 ];
 // who praises each right answer (from the script)
 const PRAISE = ["agni:yes", "agni:super", "neel:great", "neel:well", "agni:yes", "agni:super", "neel:great", "neel:well"];
@@ -193,9 +213,9 @@ async function success(it, tries = 0, q = 0) {
   QB.sub(`<span class="win">${it.pop} ✓</span>`);
   await award(tries, ZONE.x + ZONE.w / 2, 300, 1);
   if (tries >= 3) return; // Maya has just shown the answer
+  // the friend's praise is said aloud (the dialogue sheet); Maya adds no "Correct!" in Part 1
   await praise(PRAISE[q]);
-  // the whole reason while the idea is new, or after a slip; then just the rule (the card keeps the whole sentence)
-  await maya("Correct! " + (it.brief && !tries ? it.brief : it.exp), "happy");
+  await say(PRAISE[q].split(":")[0], it.right, { p: "happy", show: it.rightShow });
 }
 // a wrong pick: a small shake, an orange glow and a cross on that button. No bang: it is a "try again", not a prize
 function wrongMark(choice) { return markWrong(choice === "v" ? btnV : btnC); }
@@ -204,14 +224,15 @@ async function liveClue(it) {
   const a = friends;
   let b = a <= 5 ? a + 3 : a - 3;
   if (it.ans === "v" && it.f(a) === it.f(b)) b = it.f(a) === it.f(2) ? 8 : 2; // a value where it really changes (boxes)
-  await maya("Not yet. Try again. Watch the dial.", "hint");
+  await maya("Not yet. Try again. Watch the dial.", "hint", () => pointHand(DIAL.x + 30, DIAL.y + 40, 2.4), { show: "Watch the dial." });
   setFriends(b, true);
   gsap.fromTo([dialLbl, showCount], { scale: 1.25 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
   await wait(0.8);
-  // short, with the numbers on the dial and the table: "2 friends: 6 lamps. 5 friends: still 6 lamps. Did it change?"
+  // said with the numbers on the dial and the table ("When 4 friends come, there is 1 big cake. When 7 friends come, there
+  // is still 1 big cake."); the bubble keeps only the question
   const k = it.ans === "c";
-  await maya(it === ITEMS[0] ? `It was ${a} friends. Now it is ${b} friends. Did the number change?`
-    : `${a} friends: ${it.there(it.f(a))}. ${b} friends: ${it.there(it.f(b), k)}. Did it change?`, "hint");
+  if (it === ITEMS[0]) await maya(`It was ${a} friends. Now it is ${b} friends. Did the number change?`, "hint", null, { show: "" });
+  else await maya(`When ${a} friends come, ${it.there(it.f(a))}. When ${b} friends come, ${it.there(it.f(b), k)}. ${it.ask || "Did the number change?"}`, "hint", null, { show: it.ask || "Did the number change?" });
 }
 
 // Maya explains on the chalkboard with no speech bubble: the board writes her words as she says them. Each word has its
@@ -220,20 +241,21 @@ async function chalkboard() {
   const b = el("div", "chalk", ui, { left: 420, top: 104, width: 760 }, /* beside the party list */ `<div class="tag">Maya explains</div><div class="page"></div>`);
   const page = b.querySelector(".page");
   gsap.from(b, { y: -30, opacity: 0, duration: 0.4 });
-  const write = async (head, text, p, cls = "", onStart) => {
+  const write = async (head, text, p, cls = "", onStart, show) => {
     if (head) {
       if (page.children.length) { await gsap.to([...page.children], { opacity: 0, duration: 0.25 }); page.innerHTML = ""; }
       const h = el("h3", cls, page, {}, head);
       gsap.from(h, { opacity: 0, y: 8, duration: 0.3 }); sfx("chalk");
     }
-    await say("maya", text, { p, into: page, onStart });
+    await say("maya", text, { p, into: page, onStart, show });
   };
+  await write("Variable and Constant", "Let's learn two new words: variable and constant.", "explain", "", null, "");
   gsap.fromTo(btnV, { scale: 1 }, { scale: 1.12, yoyo: true, repeat: 1, duration: 0.4 });
-  await write("VARIABLE", "A <span class=v>variable</span> is a number that can change.", "cast", "v");
-  await write(null, "The number of invitation cards is a variable. Neel gives one card to each friend. If 5 friends come, he needs 5 cards. If 10 friends come, he needs 10 cards.", "explain", "v", () => example(page, "v"));
+  await write("VARIABLE", "A variable is an unknown number that can change.", "cast", "v", null, "<span class=v>Variable</span>: a number that is unknown and likely to change.");
+  await write(null, "The number of invitation receiving cards is a variable. Neel receives one card from each friend. If 5 friends come, he will receive 5 cards. If 10 friends come, he will receive 10 cards.", "explain", "v", () => example(page, "v"));
   await wait(0.6);
   gsap.fromTo(btnC, { scale: 1 }, { scale: 1.12, yoyo: true, repeat: 1, duration: 0.4 });
-  await write("CONSTANT", "A <span class=c>constant</span> is a number that stays the same.", "cast", "c");
+  await write("CONSTANT", "A constant is a number that stays the same, no matter what.", "cast", "c", null, "<span class=c>Constant</span>: a number that stays the same.");
   await write(null, "The number of tables is a constant. Neel has 1 table. If 5 friends come, there is 1 table. If 10 friends come, there is still 1 table.", "explain", "c", () => example(page, "c"));
   await wait(0.6);
   await gsap.to(b, { opacity: 0, y: -20, duration: 0.4 });
@@ -268,7 +290,7 @@ async function dialDemo() {
   item = DEMO;
   setFriends(4, true);
   drawItem(false);
-  await maya("This is the friend dial. It shows how many friends are coming.", "explain");
+  await maya("This is the friend dial. It shows how many friends are coming.", "explain", () => pointHand(DIAL.x + 30, DIAL.y + 40, 3), { show: "" });
   // the dial turns only while Maya says it: a line that ends early (a tap) stops the turning, so it never runs on into
   // the first question
   let turning = false;
@@ -278,13 +300,16 @@ async function dialDemo() {
     pointHand(DIAL.x + 30, DIAL.y + 40, 4.4);
     for (const n of [5, 6, 7, 8, 6]) { await wait(0.75); if (!turning) return; setFriends(n); }
   };
-  await maya("Watch the table: one chair for each friend. When the dial turns, the number of friends changes, and the number of chairs changes too.", "explain", () => { turn(); });
+  await maya("Watch the table: one chair for each friend. When the dial turns, the number of friends changes, and the number of chairs changes too.", "explain", () => { turn(); }, { show: "" });
   turning = false;
   lock(dialEl);
   setFriends(4);
   [...showBox.children].forEach((k) => gsap.to(k, { scale: 0, opacity: 0, duration: 0.25, onComplete: () => k.remove() }));
   showCount.innerHTML = "";
   item = null;
+  // the rule, on the question card while Maya says it
+  QB.show("Number of things changes → <span class=v>Variable</span>", "Number of things stays the same → <span class=c>Constant</span>");
+  await maya("So, if a number changes when the friends change, it is a variable. If it stays the same, it is a constant.", "explain", null, { card: QB.box });
 }
 
 export async function runPart1(start = 1) {
@@ -297,14 +322,14 @@ export async function runPart1(start = 1) {
     const lr = list.getBoundingClientRect(), sr = document.querySelector("#stage").getBoundingClientRect(), k = sr.width / 1600;
     gsap.set(list, { x: 800 - (1200 + lr.width / k / 2), y: 450 - (20 + lr.height / k / 2), scale: 1.45 });
     gsap.from(list, { opacity: 0, duration: 0.4 });
-    await say("nar", "Let's help Neel check his party list!");
+    await say("nar", "There are 8 things on Neel's party list. Let's check whether each one is a variable or a constant.");
     await gsap.to(list, { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power3.inOut" });
     await chalkboard();
     await dialDemo();
     // the instruction follows the order of the activity: dial first, then a button. The dial is on screen (asleep)
     // while Maya says so
     setFriends(friends, true);
-    await maya("Turn the dial and watch. If the number changes, tap <span class=v>Variable</span>. If it stays the same, tap <span class=c>Constant</span>.", "explain");
+    await maya("Now help Neel check his party list. Turn the dial and watch the table. Then tap Variable or Constant.", "explain", null, { show: "" });
   }
   gsap.to([dialEl, dialLbl, flow, crowdBox], { opacity: 1, duration: 0.4 });
   friends = 4; dialTurns = 0;
@@ -329,7 +354,8 @@ export async function runPart1(start = 1) {
     azTip("Tap Variable or Constant"); // both words alike: neither colour may point at the answer
     // phase B: choose. Wrong once: a clue. Twice: a clue with the numbers on the dial. Three times: the answer
     let tries = 0;
-    const iw2 = idleWatch(16, () => maya("Take your time. " + it.inact + " Tap Variable or Constant.", "hint"));
+    // a nudge after 16 s: Maya says it (no bubble) and a hand points at the two buttons
+    const iw2 = idleWatch(16, () => { pointHand(BTN.v[0] - 10, BTN.v[1] + 10, 1.8).then(() => pointHand(BTN.c[0] - 10, BTN.c[1] + 10, 1.8)); return maya("Take your time. " + it.inact + " Tap Variable or Constant.", "hint", null, { show: "" }); });
     inputs({ dial: true, bins: true });
     iw2.open();
     while (true) {
@@ -340,14 +366,14 @@ export async function runPart1(start = 1) {
       tries++;
       azTip("🔒 Listen first…"); // the buttons are asleep while Maya helps
       const clear = wrongMark(ch);
-      if (tries === 1) await maya("Not yet. Try again. " + it.h1, "hint");
+      if (tries === 1) await maya("Not yet. Try again. " + it.h1, "hint", null, { show: it.h1Show || "Try again." });
       else if (tries === 2) await liveClue(it);
       clear();
       if (tries >= 3) {
         const bin = it.ans === "v" ? btnV : btnC, [bx, by] = BTN[it.ans];
         bin.classList.add("answer");
         pointHand(bx - 10, by + 10, 2.4);
-        await maya("Let's see it together. " + it.exp, "explain"); // the right button is lit: the words give the reason
+        await maya(it.w3, "explain", null, it.w3Show ? {} : { show: "" }); // the right button is lit: the words give the reason
         bin.classList.remove("answer");
         azTip("");
         await success(it, 3, q);

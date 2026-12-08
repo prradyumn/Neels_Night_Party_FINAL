@@ -3,7 +3,7 @@
 // and played before the hint they introduce, so each hint is recorded once, not once per opener.
 // Recordings live at assets/vo/<id>.mp3, where id hashes (speaker, segment text).
 
-export const PREFIXES = ["Not yet. Try again. ", "Let's see the answer together. ", "Let's see it together. ", "Take your time. ", "Not yet. ", "Here it is: "];
+export const PREFIXES = ["Not yet. Try again. ", "Let's see the answer together. ", "Let's see it together. ", "Take your time. ", "Not yet. ", "Here it is: ", "Try again. "];
 export const SUFFIXES = [" Turn the dial.", " Tap Variable or Constant."];
 
 /** the text a recording is keyed on: no HTML, single spaces */

@@ -6,7 +6,7 @@ import { houseWindows, owlBlink } from "./common.js";
 export const ROOMS = [
   { id: 1, name: "Neel's Party List", icon: "p1_dial_base", bg: "bg_hall_far", x: 820, y: 620, max: 24 },
   { id: 2, name: "Write the Party Plan", icon: "p2_cauldron", bg: "bg_cauldron_far", x: 1090, y: 330, max: 27 },
-  { id: 3, name: "Neel Decides", icon: "p3_door_closed", bg: "bg_doors_far", x: 1400, y: 640, max: 24 },
+  { id: 3, name: "Final Arrangements", icon: "p3_door_closed", bg: "bg_doors_far", x: 1400, y: 640, max: 21 },
 ];
 
 const LOCK = `<svg viewBox="0 0 24 24" width="64" height="64"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#ffc547" stroke-width="2.4"/><rect x="4.5" y="11" width="15" height="10" rx="2.5" fill="#ffc547" stroke="#7a4a12" stroke-width="1.2"/><circle cx="12" cy="15.4" r="1.6" fill="#7a4a12"/></svg>`;

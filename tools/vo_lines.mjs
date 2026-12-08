@@ -25,6 +25,8 @@ function calls(file) {
   for (const m of s.matchAll(/\["(neel|agni|maya)",\s*"((?:[^"\\]|\\.)*)"/g)) add(m[1], lit(m[2]));   // bridge and praise lines
 }
 ["main.js", "part1.js", "part2.js", "part3.js", "common.js"].forEach(calls);
+// Part 1's chalkboard: write(heading, "what Maya says", …)
+for (const m of src("part1.js").matchAll(/\bwrite\((?:null|"[^"]*"),\s*"((?:[^"\\]|\\.)*)"/g)) add("maya", lit(m[1]));
 // Part 2: Maya's m + d example (line("...")) and why an orb can't go there (rule())
 {
   const s = src("part2.js"), r = s.slice(s.indexOf("function rule("), s.indexOf("export function show("));
@@ -32,50 +34,54 @@ function calls(file) {
   for (const m of r.matchAll(/"((?:[^"\\]|\\.)*\.)"/g)) add("maya", lit(m[1]));
 }
 
-// Part 1: the speaker's line, Maya's explanation, hints, the answer shown, nudges
-const ITEMS1 = table("part1.js", "ITEMS");
-for (const it of ITEMS1) {
+// the title cards said aloud: partTitle("PART 1 OF 3", "…", "Let's work on Neel's party list")
+for (const m of src("main.js").matchAll(/partTitle\("[^"]*",\s*"[^"]*",\s*"((?:[^"\\]|\\.)*)"/g)) add("nar", lit(m[1]));
+// the friends' praise lines (common.js PRAISE_LINE): "agni:yes" = Agni says "Yes! That is right."
+const PL = Function(`return ${src("common.js").match(/export const PRAISE_LINE = (\{[^}]*\})/)[1]}`)();
+const said = (cue) => [cue.split(":")[0], PL[cue.split(":")[1]]];
+
+// Part 1 (the dialogue sheet, Dec 2026): the question, wrong 1, wrong 2 with the dial, wrong 3, the friend's praise, the nudge
+const ITEMS1 = table("part1.js", "ITEMS"), PRAISE1 = table("part1.js", "PRAISE");
+for (const [i, it] of ITEMS1.entries()) {
   add(it.who, it.line);
-  add("maya", "Correct! " + it.exp);
-  if (it.brief) add("maya", "Correct! " + it.brief);
-  add("maya", "Let's see it together. " + it.exp);
   add("maya", "Not yet. Try again. " + it.h1);
+  add("maya", it.w3);
+  add(PRAISE1[i].split(":")[0], it.right);
+  add("maya", "Take your time. " + it.inact + " Tap Variable or Constant.");
   // the second clue reads the dial (2 to 8) and the value Maya turns it to: every one is recorded.
   // Keep in step with part1.js liveClue.
   for (let a = 2; a <= 8; a++) {
     let b = a <= 5 ? a + 3 : a - 3;
     if (it.ans === "v" && it.f(a) === it.f(b)) b = it.f(a) === it.f(2) ? 8 : 2;
-    add("maya", it === ITEMS1[0] ? `It was ${a} friends. Now it is ${b} friends. Did the number change?`
-      : `${a} friends: ${it.there(it.f(a))}. ${b} friends: ${it.there(it.f(b), it.ans === "c")}. Did it change?`);
+    add("maya", i === 0 ? `It was ${a} friends. Now it is ${b} friends. Did the number change?`
+      : `When ${a} friends come, ${it.there(it.f(a))}. When ${b} friends come, ${it.there(it.f(b), it.ans === "c")}. ${it.ask || "Did the number change?"}`);
   }
-  add("maya", it.inact + " Turn the dial.");
-  add("maya", "Take your time. " + it.inact + " Tap Variable or Constant.");
 }
 // Part 2
+const PRAISE2 = table("part2.js", "PRAISE");
+let qi2 = 0;
 for (const q of table("part2.js", "Q")) {
   if (q.beat || q.example) continue;
   add(q.who, q.line);
   add("maya", "Correct! " + q.exp);
-  if (q.brief) add("maya", "Correct! " + q.brief);
   add("maya", "Take your time. " + q.inact);
   add("maya", "Not yet. Try again. " + q.h1);
-  if (q.h2) add("maya", "Not yet. Try again. " + q.h2);
-  add("maya", "Let's see it together. " + q.exp);
+  add("maya", (q.h2pre || "Try again. ") + q.h2);
+  add("maya", q.w3 || "Let's see the answer together. " + q.exp);
+  add(...said(PRAISE2[qi2++]));
 }
-// Part 3: the hints are worked from the values m and d have at that question
-const P3V = [{ m: 6, d: 0 }, { m: 6, d: 0 }, { m: 6, d: 0 }, { m: 6, d: 4 }, { m: 6, d: 4 }, { m: 6, d: 4 }, { m: 4, d: 4 }, { m: 4, d: 7 }];
-for (const [i, q] of table("part3.js", "Q", { tens: (a, b) => `${a - (a % 10)} + ${b - (b % 10)} is ${a - (a % 10) + b - (b % 10)}, and ${a % 10} + ${b % 10} is ${(a % 10) + (b % 10)}` }).entries()) {
-  const v = P3V[i];
+// Part 3: every question has m = 6 (and d = 4): the hints are written out
+for (const q of table("part3.js", "Q")) {
   add(q.who, q.line);
-  add("maya", "Correct! " + q.exp);
-  if (q.brief) add("maya", "Correct! " + q.brief);
-  add("maya", "Take your time. " + q.inact(v));
-  add("maya", "Not yet. Try again. " + q.h1(v));
-  add("maya", "Not yet. Try again. " + q.h2(v));
-  add("maya", "Let's see it together. " + q.exp);
+  const uses = q.plan.filter((t) => t === "m" || t === "d").join("");
+  add(q.tap, uses.length > 1 ? "Tap m and d to see the numbers!" : `Tap ${uses} to see the number!`);
+  if (q.askBy) add(q.askBy, q.ask);
+  add("maya", "Take your time. " + q.inact);
+  add("maya", q.h1[0]); add("maya", q.h2[0]); add("maya", q.w3[0]);
+  const [who, words] = said(q.cue);
+  add(who, words + " " + q.right);
+  if (q.rule) add("maya", q.rule[0]);
 }
-add("agni", "Listen! Someone is knocking!");
-add("agni", "More knocking! Who is it?");
 
 const segs = new Map();
 for (const { who, text } of lines.values()) for (const seg of segments(text)) segs.set(voId(who, seg), { id: voId(who, seg), who, text: seg });

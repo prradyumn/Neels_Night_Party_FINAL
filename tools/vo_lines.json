@@ -10,9 +10,9 @@
   "text": "Neel wants to have a party next week. He has invited his friends, but their replies have not come yet. Maya and Agni are helping him plan the party."
  },
  {
-  "id": "agni_6ec8e4e2",
+  "id": "agni_1673956e",
   "who": "agni",
-  "text": "Neel, have the replies still not come? Then how will we plan? How many plates? How many sweets?"
+  "text": "Neel, if we still don't know how many of your friends are coming, then how will we plan? How many plates? How many sweets?"
  },
  {
   "id": "maya_b0905264",
@@ -25,6 +25,11 @@
   "text": "Neel's friends are monsters. So let's use the letter m for the number of monster friends."
  },
  {
+  "id": "maya_7972cd9f",
+  "who": "maya",
+  "text": "For now, let's say m monster friends are coming."
+ },
+ {
   "id": "agni_14115707",
   "who": "agni",
   "text": "But Maya, m is not a number."
@@ -35,9 +40,19 @@
   "text": "m is a variable that represents a number. A variable is a number that is not fixed yet. It can change."
  },
  {
+  "id": "maya_aab2a906",
+  "who": "maya",
+  "text": "When the replies come, we can easily find the exact number of things we need and the value of m."
+ },
+ {
   "id": "agni_262e9030",
   "who": "agni",
   "text": "Hmm! A variable! Let's plan!"
+ },
+ {
+  "id": "nar_f7a2e5a4",
+  "who": "nar",
+  "text": "Well done! Here is Neel's Party Plan."
  },
  {
   "id": "neel_7ca85440",
@@ -48,26 +63,6 @@
   "id": "nar_2e4df218",
   "who": "nar",
   "text": "It's party day! Knock knock! The friends are here!"
- },
- {
-  "id": "neel_e8f62272",
-  "who": "neel",
-  "text": "Look! 4 of my monster friends are here!"
- },
- {
-  "id": "agni_26d7c828",
-  "who": "agni",
-  "text": "And 7 of my dragon friends are here too!"
- },
- {
-  "id": "neel_753141c8",
-  "who": "neel",
-  "text": "My friends changed their minds, but our plan still worked!"
- },
- {
-  "id": "maya_d44d9b34",
-  "who": "maya",
-  "text": "That is because m and d can be any number. That is why we use variables. Well done!"
  },
  {
   "id": "neel_a84daf3d",
@@ -90,19 +85,9 @@
   "text": "Thank you for helping me check my party list."
  },
  {
-  "id": "maya_aa82e1b6",
-  "who": "maya",
-  "text": "Great! Now you know that a number that can change is a variable."
- },
- {
-  "id": "maya_980d50ab",
-  "who": "maya",
-  "text": "And a number that stays the same is a constant."
- },
- {
-  "id": "agni_d0024ca1",
+  "id": "agni_5f105d2d",
   "who": "agni",
-  "text": "Come on! Let's write the party plan!"
+  "text": "Come on! Let's write the party plan now!"
  },
  {
   "id": "neel_1b6175c0",
@@ -110,9 +95,14 @@
   "text": "Yay! Good job. My party plan is ready!"
  },
  {
-  "id": "neel_fe097776",
+  "id": "neel_62d84aa8",
   "who": "neel",
-  "text": "Yay! Now I know exactly what we need!"
+  "text": "Yay! Now I know exactly what we need! Our plan worked very well!"
+ },
+ {
+  "id": "maya_04fdad8e",
+  "who": "maya",
+  "text": "That is the magic of variables. m and d can be any number."
  },
  {
   "id": "agni_bf5f6ddc",
@@ -120,14 +110,9 @@
   "text": "neel"
  },
  {
-  "id": "nar_1f3167cb",
+  "id": "nar_684b96d2",
   "who": "nar",
-  "text": "Let's help Neel check his party list!"
- },
- {
-  "id": "maya_947062e2",
-  "who": "maya",
-  "text": "Correct!"
+  "text": "There are 8 things on Neel's party list. Let's check whether each one is a variable or a constant."
  },
  {
   "id": "maya_1d93a0d5",
@@ -150,9 +135,14 @@
   "text": "Watch the table: one chair for each friend. When the dial turns, the number of friends changes, and the number of chairs changes too."
  },
  {
-  "id": "maya_b6f1ef78",
+  "id": "maya_d15dbcb4",
   "who": "maya",
-  "text": "Turn the dial and watch. If the number changes, tap Variable. If it stays the same, tap Constant."
+  "text": "So, if a number changes when the friends change, it is a variable. If it stays the same, it is a constant."
+ },
+ {
+  "id": "maya_7edb184e",
+  "who": "maya",
+  "text": "Now help Neel check his party list. Turn the dial and watch the table. Then tap Variable or Constant."
  },
  {
   "id": "maya_28e473fa",
@@ -170,11 +160,6 @@
   "text": "Try again."
  },
  {
-  "id": "maya_2c1d1af6",
-  "who": "maya",
-  "text": "Let's see it together."
- },
- {
   "id": "agni_457ff31b",
   "who": "agni",
   "text": "Wait! My dragon friends are also coming!"
@@ -190,9 +175,9 @@
   "text": "Oh! md gives 6, but only 5 friends came. So md is wrong here."
  },
  {
-  "id": "nar_017f68d6",
+  "id": "nar_a8a5d42b",
   "who": "nar",
-  "text": "Let's write Neel's party plan!"
+  "text": "Maya and Agni have made a list of things they need for the party, but the replies have still not come, so nobody knows how many friends are coming. Let's help Maya and Agni find the exact number of things they need."
  },
  {
   "id": "maya_218d232a",
@@ -200,29 +185,34 @@
   "text": "For m friends, it is m × 2. We write it in short as 2m. A number next to a letter means multiply."
  },
  {
-  "id": "neel_1d2dfb94",
-  "who": "neel",
-  "text": "Hmm… it worked for 1 and 1. But not for the others!"
- },
- {
-  "id": "neel_11c743ee",
-  "who": "neel",
-  "text": "Oh no! My plan gives the wrong number of candles!"
- },
- {
   "id": "maya_5d2db5c3",
   "who": "maya",
   "text": "Then we need a second letter. m is for monsters, so let's use d for dragons. d is the number of Agni's dragon friends."
  },
  {
-  "id": "maya_8d3f205d",
+  "id": "maya_1ca5a02c",
   "who": "maya",
-  "text": "We have to write a plan for m monster friends. Let me show you how. For example, let's find the number of sweets. Each friend gets 2 sweets."
+  "text": "And don't forget me. I will need 1 extra of some things too!"
  },
  {
-  "id": "maya_1bccfd83",
+  "id": "maya_b0c61459",
   "who": "maya",
-  "text": "Tap the tiles to write the plan, then tap Check. The magic pot will test it with different numbers of friends."
+  "text": "We have to write a plan for m monster friends. Let me show you how. For example, let's find the number of sweets. Each friend gets 2 sweets. If 1 friend is coming, we need 1 multiply by 2, 2 sweets, if 2 friends come, we need 2 multiply by 2, 4 sweets."
+ },
+ {
+  "id": "maya_4fc9d0c4",
+  "who": "maya",
+  "text": "Let's write the plan!"
+ },
+ {
+  "id": "maya_eb7e5f04",
+  "who": "maya",
+  "text": "Let's write each plan with numbers and letters. The magic pot will test it with different numbers of friends."
+ },
+ {
+  "id": "maya_c13e731d",
+  "who": "maya",
+  "text": "Tap the tiles to write the plan. Then tap Check and the magic pot will test it."
  },
  {
   "id": "maya_eaa107f3",
@@ -230,9 +220,24 @@
   "text": "That plan is not finished. Every + − or × needs something on both sides."
  },
  {
+  "id": "maya_a4e24e3c",
+  "who": "maya",
+  "text": "Let's see the answer together."
+ },
+ {
+  "id": "maya_947062e2",
+  "who": "maya",
+  "text": "Correct!"
+ },
+ {
   "id": "neel_367341f1",
   "who": "neel",
   "text": "The replies are here! 6 monster friends are coming."
+ },
+ {
+  "id": "agni_1aa656ec",
+  "who": "agni",
+  "text": "Listen! Someone is knocking! Tap the door!"
  },
  {
   "id": "maya_d93a0674",
@@ -245,14 +250,39 @@
   "text": "Now we know that m is 6. So we just put 6 in place of m, and then work it out."
  },
  {
-  "id": "maya_093c0343",
+  "id": "maya_890d8e88",
   "who": "maya",
-  "text": "For example, glasses: 2 for each friend is 2m. Put 6 in place of m: 2 × 6 = 12 glasses."
+  "text": "For example, to know the number of glasses: 2 for each friend is 2m. Put 6 in place of m: 2 × 6 = 12 glasses."
  },
  {
-  "id": "maya_90bedc52",
+  "id": "maya_3b967dd1",
   "who": "maya",
-  "text": "Now m is 4. Our plan still works: chairs = 4 + 1 = 5."
+  "text": "Now you try! Find the exact number of each thing on the plan."
+ },
+ {
+  "id": "maya_f440d740",
+  "who": "maya",
+  "text": "Let's learn two new words: variable and constant."
+ },
+ {
+  "id": "maya_f441ce59",
+  "who": "maya",
+  "text": "A variable is an unknown number that can change."
+ },
+ {
+  "id": "maya_45d6701a",
+  "who": "maya",
+  "text": "The number of invitation receiving cards is a variable. Neel receives one card from each friend. If 5 friends come, he will receive 5 cards. If 10 friends come, he will receive 10 cards."
+ },
+ {
+  "id": "maya_eb50a410",
+  "who": "maya",
+  "text": "A constant is a number that stays the same, no matter what."
+ },
+ {
+  "id": "maya_463c98f9",
+  "who": "maya",
+  "text": "The number of tables is a constant. Neel has 1 table. If 5 friends come, there is 1 table. If 10 friends come, there is still 1 table."
  },
  {
   "id": "maya_88c3e04f",
@@ -268,6 +298,11 @@
   "id": "maya_1a35be28",
   "who": "maya",
   "text": "Remember, when a letter sits right next to another letter or a number, it means multiply. So md means m × d."
+ },
+ {
+  "id": "maya_c8cda7d0",
+  "who": "maya",
+  "text": "Yes! When we put two groups together, we add, so we write m + d. We write md only when we multiply m by d."
  },
  {
   "id": "maya_dda71ce7",
@@ -295,24 +330,39 @@
   "text": "Put a sign between them."
  },
  {
+  "id": "nar_50bd540d",
+  "who": "nar",
+  "text": "Let's work on Neel's party list"
+ },
+ {
   "id": "neel_e561c469",
   "who": "neel",
   "text": "Number of friends coming to the party."
  },
  {
-  "id": "maya_b9b7387b",
-  "who": "maya",
-  "text": "Correct! The replies have not come yet, so the number of friends can change. So the number of friends is a variable."
- },
- {
-  "id": "maya_f018dc8c",
-  "who": "maya",
-  "text": "The replies have not come yet, so the number of friends can change. So the number of friends is a variable."
- },
- {
   "id": "maya_41c6b2fe",
   "who": "maya",
   "text": "Do we know yet how many friends will come?"
+ },
+ {
+  "id": "maya_e582e5a4",
+  "who": "maya",
+  "text": "The replies have not come yet, so the number of friends is unknown. The answer is Variable (it can change)."
+ },
+ {
+  "id": "agni_00dd9c2b",
+  "who": "agni",
+  "text": "Yes! That is right. The replies have not come yet, so, the number of friends is unknown."
+ },
+ {
+  "id": "maya_f43c9fad",
+  "who": "maya",
+  "text": "Have the replies come yet?"
+ },
+ {
+  "id": "maya_7d57c463",
+  "who": "maya",
+  "text": "Tap Variable or Constant."
  },
  {
   "id": "maya_7f7b64e7",
@@ -350,74 +400,24 @@
   "text": "It was 8 friends. Now it is 5 friends. Did the number change?"
  },
  {
-  "id": "maya_f43c9fad",
-  "who": "maya",
-  "text": "Have the replies come yet?"
- },
- {
-  "id": "maya_bcbe91a3",
-  "who": "maya",
-  "text": "Turn the dial."
- },
- {
-  "id": "maya_7d57c463",
-  "who": "maya",
-  "text": "Tap Variable or Constant."
- },
- {
   "id": "neel_347e7a5f",
   "who": "neel",
   "text": "Number of cakes. I will cut one big cake, no matter how many friends come."
  },
  {
-  "id": "maya_a21b9d8d",
+  "id": "maya_b6866f56",
   "who": "maya",
-  "text": "Correct! There is always 1 big cake, no matter how many friends come. So the number of cakes is a constant."
+  "text": "Listen: one big cake, no matter how many friends come."
  },
  {
-  "id": "maya_58f020f8",
+  "id": "maya_575abfb5",
   "who": "maya",
-  "text": "There is always 1 big cake, no matter how many friends come. So the number of cakes is a constant."
+  "text": "The answer is Constant. There is always 1 big cake, no matter how many friends come. So the number of cakes is a constant."
  },
  {
-  "id": "maya_7aa976e2",
-  "who": "maya",
-  "text": "Listen again: one big cake, no matter how many friends come."
- },
- {
-  "id": "maya_1312c7c3",
-  "who": "maya",
-  "text": "2 friends: 1 big cake. 5 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_1dbf4767",
-  "who": "maya",
-  "text": "3 friends: 1 big cake. 6 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_28374193",
-  "who": "maya",
-  "text": "4 friends: 1 big cake. 7 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_29b9654f",
-  "who": "maya",
-  "text": "5 friends: 1 big cake. 8 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_04a6bf5d",
-  "who": "maya",
-  "text": "6 friends: 1 big cake. 3 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_cfafe82d",
-  "who": "maya",
-  "text": "7 friends: 1 big cake. 4 friends: still 1 big cake. Did it change?"
- },
- {
-  "id": "maya_540b1779",
-  "who": "maya",
-  "text": "8 friends: 1 big cake. 5 friends: still 1 big cake. Did it change?"
+  "id": "agni_24380c80",
+  "who": "agni",
+  "text": "Super! You got it right."
  },
  {
   "id": "maya_5a9b0adb",
@@ -425,19 +425,44 @@
   "text": "One big cake for everyone."
  },
  {
+  "id": "maya_33b633a8",
+  "who": "maya",
+  "text": "When 2 friends come, there is 1 big cake. When 5 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_64a1c87a",
+  "who": "maya",
+  "text": "When 3 friends come, there is 1 big cake. When 6 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_171771e4",
+  "who": "maya",
+  "text": "When 4 friends come, there is 1 big cake. When 7 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_edb109ba",
+  "who": "maya",
+  "text": "When 5 friends come, there is 1 big cake. When 8 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_f79cc302",
+  "who": "maya",
+  "text": "When 6 friends come, there is 1 big cake. When 3 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_7c6045c4",
+  "who": "maya",
+  "text": "When 7 friends come, there is 1 big cake. When 4 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
+  "id": "maya_76121962",
+  "who": "maya",
+  "text": "When 8 friends come, there is 1 big cake. When 5 friends come, there is still 1 big cake. Did the number of cakes change?"
+ },
+ {
   "id": "agni_ee6e25b7",
   "who": "agni",
   "text": "Number of plates. One plate for each friend."
- },
- {
-  "id": "maya_0894276f",
-  "who": "maya",
-  "text": "Correct! One plate for each friend. If the number of friends changes, the plates change too. So the number of plates is a variable."
- },
- {
-  "id": "maya_3d71e3d6",
-  "who": "maya",
-  "text": "One plate for each friend. If the number of friends changes, the plates change too. So the number of plates is a variable."
  },
  {
   "id": "maya_e4627074",
@@ -445,39 +470,14 @@
   "text": "If more friends come, do we need more plates?"
  },
  {
-  "id": "maya_a496a0d6",
+  "id": "maya_de903778",
   "who": "maya",
-  "text": "2 friends: 2 plates. 5 friends: 5 plates. Did it change?"
+  "text": "The answer is Variable (it can change). One plate for each friend. If the number of friends changes, the number of plates changes too. So the number of plates is a variable."
  },
  {
-  "id": "maya_d67e8602",
-  "who": "maya",
-  "text": "3 friends: 3 plates. 6 friends: 6 plates. Did it change?"
- },
- {
-  "id": "maya_bae0020a",
-  "who": "maya",
-  "text": "4 friends: 4 plates. 7 friends: 7 plates. Did it change?"
- },
- {
-  "id": "maya_7fc4f136",
-  "who": "maya",
-  "text": "5 friends: 5 plates. 8 friends: 8 plates. Did it change?"
- },
- {
-  "id": "maya_820e98aa",
-  "who": "maya",
-  "text": "6 friends: 6 plates. 3 friends: 3 plates. Did it change?"
- },
- {
-  "id": "maya_d761e9da",
-  "who": "maya",
-  "text": "7 friends: 7 plates. 4 friends: 4 plates. Did it change?"
- },
- {
-  "id": "maya_e59f2a96",
-  "who": "maya",
-  "text": "8 friends: 8 plates. 5 friends: 5 plates. Did it change?"
+  "id": "neel_7856a664",
+  "who": "neel",
+  "text": "Great job! That is correct. One plate for each friend. If the number of friends changes, the number of plates changes too."
  },
  {
   "id": "maya_831a361d",
@@ -485,24 +485,44 @@
   "text": "One plate for each friend."
  },
  {
+  "id": "maya_cce9c897",
+  "who": "maya",
+  "text": "When 2 friends come, Neel needs 2 plates. When 5 friends come, Neel needs 5 plates. Did the number change?"
+ },
+ {
+  "id": "maya_ac96632f",
+  "who": "maya",
+  "text": "When 3 friends come, Neel needs 3 plates. When 6 friends come, Neel needs 6 plates. Did the number change?"
+ },
+ {
+  "id": "maya_3865c33f",
+  "who": "maya",
+  "text": "When 4 friends come, Neel needs 4 plates. When 7 friends come, Neel needs 7 plates. Did the number change?"
+ },
+ {
+  "id": "maya_8db5e5f7",
+  "who": "maya",
+  "text": "When 5 friends come, Neel needs 5 plates. When 8 friends come, Neel needs 8 plates. Did the number change?"
+ },
+ {
+  "id": "maya_6b05f727",
+  "who": "maya",
+  "text": "When 6 friends come, Neel needs 6 plates. When 3 friends come, Neel needs 3 plates. Did the number change?"
+ },
+ {
+  "id": "maya_07ec098b",
+  "who": "maya",
+  "text": "When 7 friends come, Neel needs 7 plates. When 4 friends come, Neel needs 4 plates. Did the number change?"
+ },
+ {
+  "id": "maya_19871c27",
+  "who": "maya",
+  "text": "When 8 friends come, Neel needs 8 plates. When 5 friends come, Neel needs 5 plates. Did the number change?"
+ },
+ {
   "id": "agni_4db3b58b",
   "who": "agni",
   "text": "Number of lamps in the hall. The hall has 6 lamps."
- },
- {
-  "id": "maya_6842088d",
-  "who": "maya",
-  "text": "Correct! The hall always has 6 lamps. It does not depend on the number of friends. So the number of lamps is a constant."
- },
- {
-  "id": "maya_f38e796e",
-  "who": "maya",
-  "text": "Correct! The hall always has 6 lamps. So it is a constant."
- },
- {
-  "id": "maya_37328f1e",
-  "who": "maya",
-  "text": "The hall always has 6 lamps. It does not depend on the number of friends. So the number of lamps is a constant."
  },
  {
   "id": "maya_2c228457",
@@ -510,39 +530,14 @@
   "text": "Does the hall get more lamps when more friends come?"
  },
  {
-  "id": "maya_03a6b6dd",
+  "id": "maya_84795f42",
   "who": "maya",
-  "text": "2 friends: 6 lamps. 5 friends: still 6 lamps. Did it change?"
+  "text": "The answer is Constant (it stays the same). The hall always has 6 lamps. It does not depend on the number of friends. So the number of lamps is a constant."
  },
  {
-  "id": "maya_25867f2b",
-  "who": "maya",
-  "text": "3 friends: 6 lamps. 6 friends: still 6 lamps. Did it change?"
- },
- {
-  "id": "maya_daa4a02d",
-  "who": "maya",
-  "text": "4 friends: 6 lamps. 7 friends: still 6 lamps. Did it change?"
- },
- {
-  "id": "maya_9de331ef",
-  "who": "maya",
-  "text": "5 friends: 6 lamps. 8 friends: still 6 lamps. Did it change?"
- },
- {
-  "id": "maya_db8925e7",
-  "who": "maya",
-  "text": "6 friends: 6 lamps. 3 friends: still 6 lamps. Did it change?"
- },
- {
-  "id": "maya_e7be1aad",
-  "who": "maya",
-  "text": "7 friends: 6 lamps. 4 friends: still 6 lamps. Did it change?"
- },
- {
-  "id": "maya_c0b49463",
-  "who": "maya",
-  "text": "8 friends: 6 lamps. 5 friends: still 6 lamps. Did it change?"
+  "id": "neel_89351adc",
+  "who": "neel",
+  "text": "Well done! You got it."
  },
  {
   "id": "maya_955d6b27",
@@ -550,24 +545,44 @@
   "text": "Does the hall get more lamps?"
  },
  {
+  "id": "maya_537b0c06",
+  "who": "maya",
+  "text": "When 2 friends come, there are 6 lamps in the hall. When 5 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_884275bc",
+  "who": "maya",
+  "text": "When 3 friends come, there are 6 lamps in the hall. When 6 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_916002c6",
+  "who": "maya",
+  "text": "When 4 friends come, there are 6 lamps in the hall. When 7 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_77aa7e30",
+  "who": "maya",
+  "text": "When 5 friends come, there are 6 lamps in the hall. When 8 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_92dbb814",
+  "who": "maya",
+  "text": "When 6 friends come, there are 6 lamps in the hall. When 3 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_d1b3e44a",
+  "who": "maya",
+  "text": "When 7 friends come, there are 6 lamps in the hall. When 4 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
+  "id": "maya_95723850",
+  "who": "maya",
+  "text": "When 8 friends come, there are 6 lamps in the hall. When 5 friends come, there are still 6 lamps in the hall. Did the number change?"
+ },
+ {
   "id": "neel_5c7ca9ee",
   "who": "neel",
   "text": "Number of sweets in one box. Every box has 10 sweets."
- },
- {
-  "id": "maya_e88c7336",
-  "who": "maya",
-  "text": "Correct! Every box has 10 sweets. It never changes. So the number of sweets in a box is a constant."
- },
- {
-  "id": "maya_569f1e5c",
-  "who": "maya",
-  "text": "Correct! Every box has 10 sweets. So it is a constant."
- },
- {
-  "id": "maya_e10298b3",
-  "who": "maya",
-  "text": "Every box has 10 sweets. It never changes. So the number of sweets in a box is a constant."
  },
  {
   "id": "maya_056b63e4",
@@ -575,39 +590,14 @@
   "text": "Listen again: every box has 10 sweets."
  },
  {
-  "id": "maya_f643abcf",
+  "id": "maya_1c17fed7",
   "who": "maya",
-  "text": "2 friends: 10 sweets in a box. 5 friends: still 10 sweets in a box. Did it change?"
+  "text": "The answer is Constant (it stays the same). Every box has 10 sweets. It never changes. So the number of sweets in a box is a constant."
  },
  {
-  "id": "maya_30e95a3f",
-  "who": "maya",
-  "text": "3 friends: 10 sweets in a box. 6 friends: still 10 sweets in a box. Did it change?"
- },
- {
-  "id": "maya_72c4ef87",
-  "who": "maya",
-  "text": "4 friends: 10 sweets in a box. 7 friends: still 10 sweets in a box. Did it change?"
- },
- {
-  "id": "maya_a9e4517f",
-  "who": "maya",
-  "text": "5 friends: 10 sweets in a box. 8 friends: still 10 sweets in a box. Did it change?"
- },
- {
-  "id": "maya_7cb92289",
-  "who": "maya",
-  "text": "6 friends: 10 sweets in a box. 3 friends: still 10 sweets in a box. Did it change?"
- },
- {
-  "id": "maya_078ee045",
-  "who": "maya",
-  "text": "7 friends: 10 sweets in a box. 4 friends: still 10 sweets in a box. Did it change?"
- },
- {
-  "id": "maya_376cb0dd",
-  "who": "maya",
-  "text": "8 friends: 10 sweets in a box. 5 friends: still 10 sweets in a box. Did it change?"
+  "id": "agni_18d58983",
+  "who": "agni",
+  "text": "Yes! That is right."
  },
  {
   "id": "maya_1fb71489",
@@ -615,24 +605,44 @@
   "text": "Every box has 10 sweets."
  },
  {
+  "id": "maya_1fc150ec",
+  "who": "maya",
+  "text": "When 2 friends come, there are 10 sweets in a box. When 5 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_cd6d101c",
+  "who": "maya",
+  "text": "When 3 friends come, there are 10 sweets in a box. When 6 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_1d268420",
+  "who": "maya",
+  "text": "When 4 friends come, there are 10 sweets in a box. When 7 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_21c44390",
+  "who": "maya",
+  "text": "When 5 friends come, there are 10 sweets in a box. When 8 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_9ffcad16",
+  "who": "maya",
+  "text": "When 6 friends come, there are 10 sweets in a box. When 3 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_5979830a",
+  "who": "maya",
+  "text": "When 7 friends come, there are 10 sweets in a box. When 4 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
+  "id": "maya_4d30880e",
+  "who": "maya",
+  "text": "When 8 friends come, there are 10 sweets in a box. When 5 friends come, there are still 10 sweets in a box. Did the number change?"
+ },
+ {
   "id": "neel_38682cf1",
   "who": "neel",
   "text": "Number of boxes of sweets. I need enough sweets for all my friends."
- },
- {
-  "id": "maya_3d156d89",
-  "who": "maya",
-  "text": "Correct! If more friends come, Neel needs more boxes. So the number of boxes is a variable."
- },
- {
-  "id": "maya_898bbba8",
-  "who": "maya",
-  "text": "Correct! More friends need more boxes. So it is a variable."
- },
- {
-  "id": "maya_037fcf64",
-  "who": "maya",
-  "text": "If more friends come, Neel needs more boxes. So the number of boxes is a variable."
  },
  {
   "id": "maya_23ce6cb7",
@@ -640,39 +650,9 @@
   "text": "More friends need more sweets. Do they need more boxes?"
  },
  {
-  "id": "maya_8fc5a9af",
+  "id": "maya_98ffb5e5",
   "who": "maya",
-  "text": "2 friends: 1 box. 8 friends: 2 boxes. Did it change?"
- },
- {
-  "id": "maya_6a5489bc",
-  "who": "maya",
-  "text": "3 friends: 1 box. 6 friends: 2 boxes. Did it change?"
- },
- {
-  "id": "maya_65cb3352",
-  "who": "maya",
-  "text": "4 friends: 1 box. 7 friends: 2 boxes. Did it change?"
- },
- {
-  "id": "maya_d8cd12c4",
-  "who": "maya",
-  "text": "5 friends: 1 box. 8 friends: 2 boxes. Did it change?"
- },
- {
-  "id": "maya_273eb55c",
-  "who": "maya",
-  "text": "6 friends: 2 boxes. 3 friends: 1 box. Did it change?"
- },
- {
-  "id": "maya_1bba4602",
-  "who": "maya",
-  "text": "7 friends: 2 boxes. 4 friends: 1 box. Did it change?"
- },
- {
-  "id": "maya_ee18a794",
-  "who": "maya",
-  "text": "8 friends: 2 boxes. 5 friends: 1 box. Did it change?"
+  "text": "The answer is Variable (it can change). If more friends come, Neel needs more boxes. So the number of boxes is a variable."
  },
  {
   "id": "maya_88cbf470",
@@ -680,24 +660,44 @@
   "text": "More friends, more boxes?"
  },
  {
+  "id": "maya_f7a45266",
+  "who": "maya",
+  "text": "When 2 friends come, Neel needs 1 box. When 8 friends come, Neel needs 2 boxes. Did the number change?"
+ },
+ {
+  "id": "maya_e0a04c2b",
+  "who": "maya",
+  "text": "When 3 friends come, Neel needs 1 box. When 6 friends come, Neel needs 2 boxes. Did the number change?"
+ },
+ {
+  "id": "maya_b63c970f",
+  "who": "maya",
+  "text": "When 4 friends come, Neel needs 1 box. When 7 friends come, Neel needs 2 boxes. Did the number change?"
+ },
+ {
+  "id": "maya_a843db33",
+  "who": "maya",
+  "text": "When 5 friends come, Neel needs 1 box. When 8 friends come, Neel needs 2 boxes. Did the number change?"
+ },
+ {
+  "id": "maya_5c99106b",
+  "who": "maya",
+  "text": "When 6 friends come, Neel needs 2 boxes. When 3 friends come, Neel needs 1 box. Did the number change?"
+ },
+ {
+  "id": "maya_58784a73",
+  "who": "maya",
+  "text": "When 7 friends come, Neel needs 2 boxes. When 4 friends come, Neel needs 1 box. Did the number change?"
+ },
+ {
+  "id": "maya_d5911373",
+  "who": "maya",
+  "text": "When 8 friends come, Neel needs 2 boxes. When 5 friends come, Neel needs 1 box. Did the number change?"
+ },
+ {
   "id": "agni_0b9dbb10",
   "who": "agni",
   "text": "Number of balloons on the door. Neel puts 10 balloons on the door to decorate it."
- },
- {
-  "id": "maya_e23674b9",
-  "who": "maya",
-  "text": "Correct! The door always gets 10 balloons. They do not depend on the number of friends. So this number is a constant."
- },
- {
-  "id": "maya_1bc15954",
-  "who": "maya",
-  "text": "Correct! The door always gets 10 balloons. So it is a constant."
- },
- {
-  "id": "maya_9ae606c4",
-  "who": "maya",
-  "text": "The door always gets 10 balloons. They do not depend on the number of friends. So this number is a constant."
  },
  {
   "id": "maya_c7b7fd1b",
@@ -705,39 +705,14 @@
   "text": "These balloons are only for the door. Do they depend on the number of friends?"
  },
  {
-  "id": "maya_eafce159",
+  "id": "maya_569a8ff2",
   "who": "maya",
-  "text": "2 friends: 10 balloons on the door. 5 friends: still 10 balloons on the door. Did it change?"
+  "text": "The answer is Constant (it stays the same). The door will have 10 balloons, no matter how many friends are coming."
  },
  {
-  "id": "maya_3f471e03",
-  "who": "maya",
-  "text": "3 friends: 10 balloons on the door. 6 friends: still 10 balloons on the door. Did it change?"
- },
- {
-  "id": "maya_6c9048d9",
-  "who": "maya",
-  "text": "4 friends: 10 balloons on the door. 7 friends: still 10 balloons on the door. Did it change?"
- },
- {
-  "id": "maya_69e7f0cf",
-  "who": "maya",
-  "text": "5 friends: 10 balloons on the door. 8 friends: still 10 balloons on the door. Did it change?"
- },
- {
-  "id": "maya_1036472b",
-  "who": "maya",
-  "text": "6 friends: 10 balloons on the door. 3 friends: still 10 balloons on the door. Did it change?"
- },
- {
-  "id": "maya_bff04d4d",
-  "who": "maya",
-  "text": "7 friends: 10 balloons on the door. 4 friends: still 10 balloons on the door. Did it change?"
- },
- {
-  "id": "maya_b2b78537",
-  "who": "maya",
-  "text": "8 friends: 10 balloons on the door. 5 friends: still 10 balloons on the door. Did it change?"
+  "id": "neel_c4445c6b",
+  "who": "neel",
+  "text": "Great job! That is correct."
  },
  {
   "id": "maya_034bf384",
@@ -745,19 +720,44 @@
   "text": "These balloons are only for the door."
  },
  {
+  "id": "maya_30c7c85a",
+  "who": "maya",
+  "text": "When 2 friends come, there are 10 balloons on the door. When 5 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_1689a930",
+  "who": "maya",
+  "text": "When 3 friends come, there are 10 balloons on the door. When 6 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_10371f06",
+  "who": "maya",
+  "text": "When 4 friends come, there are 10 balloons on the door. When 7 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_bf26b128",
+  "who": "maya",
+  "text": "When 5 friends come, there are 10 balloons on the door. When 8 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_fe94a34c",
+  "who": "maya",
+  "text": "When 6 friends come, there are 10 balloons on the door. When 3 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_3b7b9f42",
+  "who": "maya",
+  "text": "When 7 friends come, there are 10 balloons on the door. When 4 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
+  "id": "maya_0d27908c",
+  "who": "maya",
+  "text": "When 8 friends come, there are 10 balloons on the door. When 5 friends come, there are still 10 balloons on the door. Did the number change?"
+ },
+ {
   "id": "maya_530b7a50",
   "who": "maya",
   "text": "Number of balloons to give away. Neel gives one balloon to each friend."
- },
- {
-  "id": "maya_455fdf62",
-  "who": "maya",
-  "text": "Correct! One balloon for each friend. If the friends change, these balloons change. So this number is a variable. Same balloons, but a different use!"
- },
- {
-  "id": "maya_adedff33",
-  "who": "maya",
-  "text": "One balloon for each friend. If the friends change, these balloons change. So this number is a variable. Same balloons, but a different use!"
  },
  {
   "id": "maya_9fb4def5",
@@ -765,44 +765,49 @@
   "text": "Now the balloons are for the friends. One for each friend."
  },
  {
-  "id": "maya_27ef0b26",
+  "id": "maya_68ec342c",
   "who": "maya",
-  "text": "2 friends: 2 balloons to give away. 5 friends: 5 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_2dabff8e",
-  "who": "maya",
-  "text": "3 friends: 3 balloons to give away. 6 friends: 6 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_4d80da36",
-  "who": "maya",
-  "text": "4 friends: 4 balloons to give away. 7 friends: 7 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_da64d70e",
-  "who": "maya",
-  "text": "5 friends: 5 balloons to give away. 8 friends: 8 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_ee7c5db6",
-  "who": "maya",
-  "text": "6 friends: 6 balloons to give away. 3 friends: 3 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_b3812f62",
-  "who": "maya",
-  "text": "7 friends: 7 balloons to give away. 4 friends: 4 balloons to give away. Did it change?"
- },
- {
-  "id": "maya_fc687fe6",
-  "who": "maya",
-  "text": "8 friends: 8 balloons to give away. 5 friends: 5 balloons to give away. Did it change?"
+  "text": "The answer is Variable (it can change). One balloon for each friend. More friends, more balloons needed. Same balloons, but a different use!"
  },
  {
   "id": "maya_627abf0c",
   "who": "maya",
   "text": "One balloon for each friend."
+ },
+ {
+  "id": "maya_61ee647b",
+  "who": "maya",
+  "text": "When 2 friends come, Neel gives away 2 balloons. When 5 friends come, Neel gives away 5 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_7ee462cb",
+  "who": "maya",
+  "text": "When 3 friends come, Neel gives away 3 balloons. When 6 friends come, Neel gives away 6 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_680de103",
+  "who": "maya",
+  "text": "When 4 friends come, Neel gives away 4 balloons. When 7 friends come, Neel gives away 7 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_8804d37b",
+  "who": "maya",
+  "text": "When 5 friends come, Neel gives away 5 balloons. When 8 friends come, Neel gives away 8 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_524fbabb",
+  "who": "maya",
+  "text": "When 6 friends come, Neel gives away 6 balloons. When 3 friends come, Neel gives away 3 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_40184a83",
+  "who": "maya",
+  "text": "When 7 friends come, Neel gives away 7 balloons. When 4 friends come, Neel gives away 4 balloons. Did the number change?"
+ },
+ {
+  "id": "maya_5cd0506b",
+  "who": "maya",
+  "text": "When 8 friends come, Neel gives away 8 balloons. When 5 friends come, Neel gives away 5 balloons. Did the number change?"
  },
  {
   "id": "neel_19e5f6e4",
@@ -845,9 +850,9 @@
   "text": "Correct! Each friend gets 3 sweets, so that is m × 3, which we write as 3m. Agni gets 5 extra sweets, and \"extra\" means add. So the sweets are 3m + 5."
  },
  {
-  "id": "maya_d5b2f4b0",
+  "id": "maya_4366b6df",
   "who": "maya",
-  "text": "First multiply by 3, then add Agni's 5 sweets."
+  "text": "First multiply m by 3, then add Agni's 5 sweets."
  },
  {
   "id": "maya_c89543f6",
@@ -863,6 +868,11 @@
   "id": "maya_9f2ee8f3",
   "who": "maya",
   "text": "Each friend gets 3 sweets, so that is m × 3, which we write as 3m. Agni gets 5 extra sweets, and \"extra\" means add. So the sweets are 3m + 5."
+ },
+ {
+  "id": "neel_19bf43b3",
+  "who": "neel",
+  "text": "Super! You got it right."
  },
  {
   "id": "agni_2376de89",
@@ -885,9 +895,9 @@
   "text": "Neel had one cup for each friend, so m cups. Then 2 cups broke."
  },
  {
-  "id": "maya_3bb37d86",
+  "id": "maya_eecb95d3",
   "who": "maya",
-  "text": "\"Broke\" means take away: broken cups are gone. If there were 10 cups and 2 broke, 10 − 2 = 8 cups are left."
+  "text": "\"Broke\" means take away: broken cups are gone. If there were m cups and 2 broke, m − 2 cups are left."
  },
  {
   "id": "maya_bafb1b85",
@@ -915,14 +925,19 @@
   "text": "4 candles for each friend. Does \"each\" mean add or multiply?"
  },
  {
-  "id": "maya_b0778b4a",
+  "id": "maya_e5255997",
   "who": "maya",
-  "text": "\"Each\" means multiply. Try 5 friends. 4 + 5 = 9 candles. But 4 candles for each of 5 friends is 4 × 5 = 20 candles. Which one is right?"
+  "text": "\"Each\" means multiply. Try for 5 friends. 4 + 5 = 9 candles. But 4 candles for each of 5 friends is 4 × 5 = 20 candles. Which one is right?"
  },
  {
   "id": "maya_d1ea898d",
   "who": "maya",
   "text": "4 candles for each friend means we multiply 4 by the number of friends. That is 4 × m, which we write as 4m. So Neel is not right."
+ },
+ {
+  "id": "agni_6d5833fb",
+  "who": "agni",
+  "text": "Well done! You got it."
  },
  {
   "id": "agni_e9b2ea4e",
@@ -933,11 +948,6 @@
   "id": "maya_75caf602",
   "who": "maya",
   "text": "Correct! First, 2 balloons for each friend is 2 × m, which we write as 2m. Then 3 balloons burst. Burst balloons are gone, so we take away 3. So we have 2m − 3 balloons."
- },
- {
-  "id": "maya_12ac76a4",
-  "who": "maya",
-  "text": "Correct! 2 for each friend is 2m. 3 burst, so we take away 3: 2m − 3."
  },
  {
   "id": "maya_3bdde0e5",
@@ -958,6 +968,11 @@
   "id": "maya_c272e82f",
   "who": "maya",
   "text": "First, 2 balloons for each friend is 2 × m, which we write as 2m. Then 3 balloons burst. Burst balloons are gone, so we take away 3. So we have 2m − 3 balloons."
+ },
+ {
+  "id": "neel_7ee43aaa",
+  "who": "neel",
+  "text": "Yes! That is right."
  },
  {
   "id": "neel_58b52ac8",
@@ -990,6 +1005,11 @@
   "text": "One plate for each friend is m + d plates. 1 extra plate for me means add 1. So the plates are m + d + 1."
  },
  {
+  "id": "agni_aedc7142",
+  "who": "agni",
+  "text": "Great job! That is correct."
+ },
+ {
   "id": "agni_b02cfa2b",
   "who": "agni",
   "text": "Cushions: each monster needs 1 cushion. Dragons are big, so each dragon needs 2 cushions. How many cushions in all?"
@@ -998,11 +1018,6 @@
   "id": "maya_6403ee4c",
   "who": "maya",
   "text": "Correct! Monsters need m cushions. Dragons need 2 × d = 2d cushions. \"In all\" means add. So the cushions are m + 2d."
- },
- {
-  "id": "maya_cdbdb7f2",
-  "who": "maya",
-  "text": "Correct! m for the monsters, 2d for the dragons, and we add: m + 2d."
  },
  {
   "id": "maya_250ce2a4",
@@ -1015,9 +1030,9 @@
   "text": "Monster cushions: 1 for each monster is m. Dragon cushions: 2 for each dragon."
  },
  {
-  "id": "maya_639ae7a3",
+  "id": "maya_d1b6baab",
   "who": "maya",
-  "text": "2 for each dragon is 2d. \"In all\" means add m and 2d."
+  "text": "1 cushion for each monster is m and 2 for each dragon is 2d. \"In all\" means add m and 2d."
  },
  {
   "id": "maya_09e1ee53",
@@ -1035,24 +1050,19 @@
   "text": "Correct! Monsters get 3m laddoos. Dragons get 2d laddoos. \"Total\" means add. So the laddoos are 3m + 2d."
  },
  {
-  "id": "maya_56a72688",
-  "who": "maya",
-  "text": "Correct! 3m for the monsters, 2d for the dragons, and we add: 3m + 2d."
- },
- {
   "id": "maya_9cb16a8a",
   "who": "maya",
   "text": "3 for each monster, 2 for each dragon. \"Total\" means add."
  },
  {
-  "id": "maya_f68128d4",
+  "id": "maya_253e2632",
   "who": "maya",
-  "text": "Monster laddoos: 3 for each monster is 3m."
+  "text": "Monster laddoos: 3 for each monster is 3m and 2 for each dragon is 2d."
  },
  {
-  "id": "maya_adbfdbc6",
+  "id": "maya_ba62f7ec",
   "who": "maya",
-  "text": "Dragon laddoos: 2 for each dragon is 2d. \"Total\" means add."
+  "text": "Monster laddoos: 3 for each monster is 3m and Dragon laddoos: 2 for each dragon is 2d. \"Total\" means add."
  },
  {
   "id": "maya_91ed6217",
@@ -1070,9 +1080,9 @@
   "text": "Correct! m and d are different numbers, so we cannot join 3m and 2d together. 3m + 2d is already as short as it can be. So Neel is not right."
  },
  {
-  "id": "maya_5e063d1e",
+  "id": "maya_f27cb1d9",
   "who": "maya",
-  "text": "Are m and d the same number?"
+  "text": "Do m and d represent the same number?"
  },
  {
   "id": "maya_3cc11c43",
@@ -1085,19 +1095,19 @@
   "text": "Look at the magic pot. With 2 monsters and 1 dragon, 3m + 2d gives 8, but 5md gives 10. Are they the same?"
  },
  {
-  "id": "maya_cc7e0680",
+  "id": "maya_2c420f1e",
   "who": "maya",
-  "text": "m and d are different numbers, so we cannot join 3m and 2d together. 3m + 2d is already as short as it can be. So Neel is not right."
+  "text": "The answer is No, not the same. m and d are different numbers, so we cannot join 3m and 2d together. 3m + 2d is already as short as it can be. So Neel is not right."
  },
  {
-  "id": "maya_9b090862",
+  "id": "maya_63c17ff5",
   "who": "maya",
-  "text": "Chairs = m + 1. m is 6. How many chairs?"
+  "text": "Chairs, one chair each for monsters and one chair for Neel. How many chairs do we need?"
  },
  {
-  "id": "maya_e79083a3",
+  "id": "maya_87ce9ce8",
   "who": "maya",
-  "text": "Correct! Put 6 in place of m: 6 + 1 = 7. So Neel needs 7 chairs."
+  "text": "Tap m to see the number!"
  },
  {
   "id": "maya_f2100df4",
@@ -1105,14 +1115,14 @@
   "text": "Work out 6 + 1."
  },
  {
-  "id": "maya_1ae279bb",
+  "id": "maya_a7c292bc",
   "who": "maya",
-  "text": "\"Extra\" means add. We put 6 in place of m, so add the 1 extra chair: 6 + 1."
+  "text": "Oh no! Put 6 in place of m and add 1."
  },
  {
-  "id": "maya_b0bd3f88",
+  "id": "maya_86a93dc4",
   "who": "maya",
-  "text": "Start at 6 and count 1 more."
+  "text": "Add 6 and 1."
  },
  {
   "id": "maya_71e63e54",
@@ -1120,14 +1130,24 @@
   "text": "Put 6 in place of m: 6 + 1 = 7. So Neel needs 7 chairs."
  },
  {
-  "id": "agni_a10302f4",
-  "who": "agni",
-  "text": "Sweets = 3m + 5. m is 6. How many sweets?"
+  "id": "neel_cb2052ea",
+  "who": "neel",
+  "text": "Yes! That is right. We will need 7 chairs!"
  },
  {
-  "id": "maya_bb8167f1",
-  "who": "maya",
-  "text": "Correct! 3m means 3 × m. Put 6 in place of m: 3 × 6 = 18. Then add Agni's 5 sweets: 18 + 5 = 23 sweets. 3m does not mean 36."
+  "id": "agni_44670064",
+  "who": "agni",
+  "text": "Sweets, 3 sweets for each monster and 5 sweets for me. How many sweets?"
+ },
+ {
+  "id": "agni_96afe227",
+  "who": "agni",
+  "text": "Tap m to see the number!"
+ },
+ {
+  "id": "agni_eb5cc8d7",
+  "who": "agni",
+  "text": "How many sweets?"
  },
  {
   "id": "maya_55188973",
@@ -1135,14 +1155,14 @@
   "text": "3 × 6 is 18. Then add 5."
  },
  {
-  "id": "maya_b58189f7",
+  "id": "maya_df4614f0",
   "who": "maya",
-  "text": "3 × 6 is 18. \"Extra\" means add, so add Agni's 5 sweets."
+  "text": "Oh no! Put 6 in place of m. Multiply 3 and 6 and add 5 to the answer."
  },
  {
-  "id": "maya_010fb5ee",
+  "id": "maya_2685e5cb",
   "who": "maya",
-  "text": "18 + 5. Start at 18 and count on 5."
+  "text": "Multiply 3 and 6 first. That is 18. Add 5 to 18."
  },
  {
   "id": "maya_3d6d894e",
@@ -1150,19 +1170,29 @@
   "text": "3m means 3 × m. Put 6 in place of m: 3 × 6 = 18. Then add Agni's 5 sweets: 18 + 5 = 23 sweets. 3m does not mean 36."
  },
  {
-  "id": "neel_ad965170",
+  "id": "neel_e27b0c16",
   "who": "neel",
-  "text": "Balloons = 2m − 3. m is 6. How many balloons are left?"
+  "text": "Super! You got it right. We need 23 sweets!"
  },
  {
-  "id": "maya_f3aee7b8",
+  "id": "maya_c726b267",
   "who": "maya",
-  "text": "Correct! 2m is 2 × 6 = 12. Then take away the 3 burst balloons: 12 − 3 = 9 balloons."
+  "text": "Correct! 3m means 3 × m not 36."
  },
  {
-  "id": "maya_59a90182",
-  "who": "maya",
-  "text": "Correct! 2 × 6 = 12, and 12 − 3 = 9 balloons."
+  "id": "neel_eadcdc13",
+  "who": "neel",
+  "text": "Balloons, 2 balloons for each monster friend, but 3 balloons burst. m is 6. How many balloons are left?"
+ },
+ {
+  "id": "neel_7ca36878",
+  "who": "neel",
+  "text": "Tap m to see the number!"
+ },
+ {
+  "id": "neel_8db14263",
+  "who": "neel",
+  "text": "How many balloons?"
  },
  {
   "id": "maya_a10d3176",
@@ -1170,19 +1200,24 @@
   "text": "2 × 6 is 12. Then take away 3."
  },
  {
-  "id": "maya_25d1d1cb",
+  "id": "maya_81e010a8",
   "who": "maya",
-  "text": "2 × 6 is 12. \"Burst\" means take away, so take away the 3 burst balloons."
+  "text": "Oh no! Put 6 in place of m. 2m means 2 multiply by m."
  },
  {
-  "id": "maya_13c2de51",
+  "id": "maya_788ad7b9",
   "who": "maya",
-  "text": "12 − 3. Start at 12 and count back 3."
+  "text": "Multiply 2 by 6 and subtract 3 from the answer."
  },
  {
-  "id": "maya_4f6b5f73",
+  "id": "maya_1263c869",
   "who": "maya",
-  "text": "2m is 2 × 6 = 12. Then take away the 3 burst balloons: 12 − 3 = 9 balloons."
+  "text": "The answer is 9. 2m is 2 × 6 = 12. Then take away the 3 burst balloons: 12 − 3 = 9 balloons."
+ },
+ {
+  "id": "agni_dc99e89e",
+  "who": "agni",
+  "text": "Great job! That is correct. Neel has 9 balloons!"
  },
  {
   "id": "agni_0d02a702",
@@ -1190,9 +1225,14 @@
   "text": "And 4 of my dragon friends are coming, so d is 4! Friends in all = m + d. How many friends are coming in all?"
  },
  {
-  "id": "maya_21f70fab",
+  "id": "agni_c71eeeb9",
+  "who": "agni",
+  "text": "Tap m and d to see the numbers!"
+ },
+ {
+  "id": "maya_eb79d1de",
   "who": "maya",
-  "text": "Correct! Put 6 in place of m and 4 in place of d: 6 + 4 = 10 friends in all."
+  "text": "How many friends in all?"
  },
  {
   "id": "maya_74088bd5",
@@ -1200,14 +1240,14 @@
   "text": "Work out 6 + 4."
  },
  {
-  "id": "maya_d5ef97bb",
+  "id": "maya_366bb6db",
   "who": "maya",
-  "text": "\"In all\" means add. 6 monster friends and 4 dragon friends: 6 + 4."
+  "text": "Oh no! Put 6 in place of m and 4 in place of d."
  },
  {
-  "id": "maya_719c6391",
+  "id": "maya_c4c38c9f",
   "who": "maya",
-  "text": "Count all the Yes! cards. Start at 6 and count on 4."
+  "text": "Try again! 6 monster friends and 4 dragon friends: Add 6 + 4."
  },
  {
   "id": "maya_ea9e9eac",
@@ -1215,19 +1255,24 @@
   "text": "Put 6 in place of m and 4 in place of d: 6 + 4 = 10 friends in all."
  },
  {
-  "id": "maya_b4d8c7fe",
-  "who": "maya",
-  "text": "Plates = m + d + 1. m is 6 and d is 4. How many plates?"
+  "id": "neel_243baa02",
+  "who": "neel",
+  "text": "Well done! You got it. There are 10 friends altogether!"
  },
  {
-  "id": "maya_e053ca34",
+  "id": "maya_94019380",
   "who": "maya",
-  "text": "Correct! Put 6 in place of m and 4 in place of d: 6 + 4 + 1 = 11 plates."
+  "text": "Let's find out the number of plates. One for each monster and one for each dragon and one for me. How many plates?"
  },
  {
-  "id": "maya_7827629f",
+  "id": "maya_e1b3399c",
   "who": "maya",
-  "text": "Correct! 6 + 4 + 1 = 11 plates."
+  "text": "Tap m and d to see the numbers!"
+ },
+ {
+  "id": "maya_fe31d900",
+  "who": "maya",
+  "text": "How many plates?"
  },
  {
   "id": "maya_6fbbb592",
@@ -1235,14 +1280,14 @@
   "text": "Don't forget my extra plate."
  },
  {
-  "id": "maya_0d7ab3c0",
+  "id": "maya_ab8991b5",
   "who": "maya",
-  "text": "6 + 4 is 10. \"Extra\" means add: don't forget the 1 extra plate for me."
+  "text": "Oh oh! Put 6 in place of m and 4 in place of d. 6 + 4 is 10."
  },
  {
-  "id": "maya_74fbb13f",
+  "id": "maya_e464bcb4",
   "who": "maya",
-  "text": "10 + 1. Count 1 more."
+  "text": "Add 6, 4 and 1."
  },
  {
   "id": "maya_c336e2ff",
@@ -1250,108 +1295,73 @@
   "text": "Put 6 in place of m and 4 in place of d: 6 + 4 + 1 = 11 plates."
  },
  {
-  "id": "neel_a3afc08a",
+  "id": "neel_80fcf534",
   "who": "neel",
-  "text": "Oh no! 2 of my friends said no. Now how many monster friends are coming?"
+  "text": "Yes! That is right. We need 11 plates!"
  },
  {
-  "id": "maya_6c987c76",
-  "who": "maya",
-  "text": "Correct! 6 friends were coming. 2 said no, so we take away 2: 6 − 2 = 4. Now m is 4. See? m can change!"
- },
- {
-  "id": "maya_a2607c5a",
-  "who": "maya",
-  "text": "\"Said no\" means take away."
- },
- {
-  "id": "maya_b2b8f75e",
-  "who": "maya",
-  "text": "\"Said no\" means they are not coming. So we take away 2."
- },
- {
-  "id": "maya_53edae6d",
-  "who": "maya",
-  "text": "6 − 2. Start at 6 and count back 2."
- },
- {
-  "id": "maya_5fcf542f",
-  "who": "maya",
-  "text": "6 friends were coming. 2 said no, so we take away 2: 6 − 2 = 4. Now m is 4. See? m can change!"
- },
- {
-  "id": "agni_b594ebf9",
+  "id": "agni_dcd71b40",
   "who": "agni",
-  "text": "Now m is 4 and d is 4. Cushions = m + 2d. How many cushions?"
+  "text": "Cushions, one for each monster and 2 for each dragon. How many cushions?"
  },
  {
-  "id": "maya_14f025e7",
-  "who": "maya",
-  "text": "Correct! 2d is 2 × 4 = 8. Add m: 4 + 8 = 12 cushions."
- },
- {
-  "id": "maya_ff34b52e",
-  "who": "maya",
-  "text": "Correct! 2 × 4 = 8, and 4 + 8 = 12 cushions."
- },
- {
-  "id": "maya_21b37eaa",
-  "who": "maya",
-  "text": "2 × 4 is 8. Then add 4."
- },
- {
-  "id": "maya_d5df79d7",
-  "who": "maya",
-  "text": "2 × 4 is 8. Now add m, which is 4."
- },
- {
-  "id": "maya_a761ea58",
-  "who": "maya",
-  "text": "4 + 8. Start at 8 and count on 4."
- },
- {
-  "id": "maya_34cdc252",
-  "who": "maya",
-  "text": "2d is 2 × 4 = 8. Add m: 4 + 8 = 12 cushions."
- },
- {
-  "id": "agni_8069d43a",
+  "id": "agni_39d75588",
   "who": "agni",
-  "text": "Yay! 3 more dragon friends said yes. Now d is 4 + 3 = 7, and m is still 4. Laddoos = 3m + 2d. How many laddoos?"
+  "text": "How many cushions?"
  },
  {
-  "id": "maya_103ccf23",
+  "id": "maya_21b7fbd8",
   "who": "maya",
-  "text": "Correct! 3m is 3 × 4 = 12. 2d is 2 × 7 = 14. Add them: 12 + 14 = 26 laddoos. The plan still works, even when the numbers change!"
+  "text": "2 × 4 is 8. Then add 6."
  },
  {
-  "id": "maya_6f79a1ad",
+  "id": "maya_380780ad",
   "who": "maya",
-  "text": "Add 12 and 14."
+  "text": "Oops! Try again. Put 6 in place of m and 4 in place of d."
  },
  {
-  "id": "maya_48635cb8",
+  "id": "maya_b7675fb4",
   "who": "maya",
-  "text": "3 × 4 is 12, and 2 × 7 is 14. \"Total\" means add, so add them."
+  "text": "Apply the BODMAS rule. Multiply 2 by 4 and then add 6."
  },
  {
-  "id": "maya_ca357d73",
+  "id": "maya_8b17498f",
   "who": "maya",
-  "text": "12 + 14: 10 + 10 is 20, and 2 + 4 is 6."
+  "text": "Put 6 in place of m and 4 in place of d. 2d is 2 × 4 = 8. Add m: 6 + 8 = 14 cushions."
  },
  {
-  "id": "maya_219a3810",
-  "who": "maya",
-  "text": "3m is 3 × 4 = 12. 2d is 2 × 7 = 14. Add them: 12 + 14 = 26 laddoos. The plan still works, even when the numbers change!"
+  "id": "neel_cac0e743",
+  "who": "neel",
+  "text": "Great job! That is correct. We will have 14 cushions!"
  },
  {
-  "id": "agni_b0c94b3d",
+  "id": "agni_5844d683",
   "who": "agni",
-  "text": "Listen! Someone is knocking!"
+  "text": "Laddoos, 3 for each monster and 2 for each dragon. How many laddoos?"
  },
  {
-  "id": "agni_cd862ff0",
+  "id": "agni_8502e560",
   "who": "agni",
-  "text": "More knocking! Who is it?"
+  "text": "How many laddoos?"
+ },
+ {
+  "id": "maya_66af4f34",
+  "who": "maya",
+  "text": "Add 18 and 8."
+ },
+ {
+  "id": "maya_5cbb00a9",
+  "who": "maya",
+  "text": "Multiply first: 3 and 6, and 2 and 4. Then add."
+ },
+ {
+  "id": "maya_ea96f16b",
+  "who": "maya",
+  "text": "Let's check the answer together. 3m is 3 × 6 = 18. 2d is 2 × 4 = 8. Now add 18 and 8 = 26 laddoos."
+ },
+ {
+  "id": "neel_59dc492d",
+  "who": "neel",
+  "text": "Well done! You got it. We will get 26 laddoos!"
  }
 ]

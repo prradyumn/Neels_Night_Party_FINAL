@@ -62,14 +62,6 @@ function writeM(cx, cy) {
   gsap.fromTo(mc.face, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power1.inOut" });
   return { done: wait(0.8), coin: mc, remove() { gsap.to(mc.el, { opacity: 0, duration: 0.4, onComplete: () => mc.el.remove() }); } };
 }
-// scoreboard: m = ?, d = ? tiles. A new number pops in at once: a tile is never blank, not even for a moment
-function board() {
-  const b = el("div", "board", ui, {}, `<div class="tile m">m = <span class="num">?</span></div><div class="tile d">d = <span class="num">?</span></div>`);
-  gsap.from(b.children, { y: -90, opacity: 0, duration: 0.5, stagger: 0.1, ease: "back.out(2)" });
-  const flip = (k, v) => { const n = b.querySelector(`.tile.${k} .num`); n.textContent = v; gsap.fromTo(n, { scale: 1.5, color: "#ffe066" }, { scale: 1, color: "#ffffff", duration: 0.35, ease: "back.out(2)" }); sfx("pop"); };
-  return { el: b, flip, hide() { gsap.to(b, { autoAlpha: 0, duration: 0.3 }); }, show() { gsap.to(b, { autoAlpha: 1, duration: 0.3 }); } };
-}
-
 // ---------- scenes ----------
 /** ready: called once the title art is decoded (the curtain opens then, never mid-decode).
  *  storyArt: resolves when the story's art has loaded (it loads while the title is up) */
@@ -198,38 +190,39 @@ async function story() {
   // Agni's panic: a quick camera punch toward Agni with speed lines
   const hd = camPt(...headOf("agni"));
   punch(hd.x, hd.y); speedLines(hd.x, hd.y); sfx("boing");
-  await say("agni", "Neel, have the replies still not come? Then how will we plan? How many plates? How many sweets?", { p: "shocked", onStart: () => plan.ask() });
+  // the dialogue sheet (Dec 2026): the story's lines are voice only; the picture, the m caption and the card carry the words
+  await say("agni", "Neel, if we still don't know how many of your friends are coming, then how will we plan? How many plates? How many sweets?", { p: "shocked", onStart: () => plan.ask(), show: "" });
   // the unknown number: friend silhouettes keep changing (top left), then become the letter m
   const SX = 350, SY = 250;
   plan.clear();
   const mystery = mysteryFriends(SX, SY);
-  await say("maya", "Don't worry. When we don't know a number, we can write it as a letter.", { p: "explain" });
+  await say("maya", "Don't worry. When we don't know a number, we can write it as a letter.", { p: "explain", show: "" });
   await mystery.collapse();
   const seal = writeM(SX, SY);
   await seal.done;
-  await say("maya", "Neel's friends are monsters. So let's use the letter <b>m</b> for the number of monster friends.", { p: "cast" });
+  await say("maya", "Neel's friends are monsters. So let's use the letter <b>m</b> for the number of monster friends.", { p: "cast", show: "" });
   const cap = el("div", "mcap", ui, { left: SX, top: SY + 120 }, `<span class="mtxt">m</span> = number of Neel's monster friends`);
   gsap.from(cap, { y: 14, opacity: 0, duration: 0.4 });
+  await say("maya", "For now, let's say m monster friends are coming.", { p: "explain", show: "" });
   // the misconception, said out loud by a friend: the camera cuts in on Agni after a beat of quiet
-  await say("agni", "But Maya, m is not a number.", { p: "shocked", cut: true });
+  await say("agni", "But Maya, m is not a number.", { p: "shocked", cut: true, show: "" });
   // m rolls through numbers while Maya says it: m can be 3, 5, 8… and comes back to m
   seal.coin.spin(4, ["3", "5", "8", "m"], 3.4);
-  await say("maya", "<b>m</b> is a <span class=v>variable</span> that represents a number. A variable is a number that is not fixed yet. It can change.", { p: "explain" });
-  await say("agni", "Hmm! A variable! Let's plan!", { p: "cheer" });
+  // the meaning on a card at the top centre, read from the card while Maya says it
+  const vc = card(`<p><span class="vcchip v">Variable</span> A number that is unknown yet. It can change.</p>`, { left: 800, top: 40, width: 880, translate: "-50% 0" }, "card lesson vcard");
+  await say("maya", "<b>m</b> is a <span class=v>variable</span> that represents a number. A variable is a number that is not fixed yet. It can change.", { p: "explain", card: vc });
+  await say("maya", "When the replies come, we can easily find the exact number of things we need and the value of m.", { p: "explain", show: "" });
+  uiOut(vc);
+  await say("agni", "Hmm! A variable! Let's plan!", { p: "cheer", show: "" });
   seal.remove(); gsap.to(cap, { opacity: 0, duration: 0.3, onComplete: () => cap.remove() });
 }
 
 // the bridges between parts: all three friends stay on stage while they talk
 // the end of a level: one card with what was learned, in the words the friends use (on screen only, no new lines)
 const RECAP = {
-  p1: `<div class="tag">What we learned</div>
-    <div class="rrow"><span class="vcchip v">Variable</span><p>a number that can change<small>friends, plates, boxes of sweets</small></p></div>
+  p1: `<div class="tag">We learned</div>
+    <div class="rrow"><span class="vcchip v">Variable</span><p>an unknown number that can change<small>friends, plates, boxes of sweets</small></p></div>
     <div class="rrow"><span class="vcchip c">Constant</span><p>a number that stays the same<small>1 big cake, 6 lamps, 10 sweets in a box</small></p></div>`,
-  p3: `<div class="tag">What we learned</div>
-    <p>Put the number in place of the letter.</p>
-    <p class="rx"><span class="mtxt">m</span> = 6: &nbsp;3<span class="mtxt">m</span> + 5 = 3 × 6 + 5 = <b>23</b></p>
-    <p>When <span class="mtxt">m</span> changed to 4, the same plan still worked:</p>
-    <p class="rx"><span class="mtxt">m</span> + 1 = 4 + 1 = <b>5</b> chairs</p>`,
 };
 async function bridge(lines, danceAll = true, recap) {
   sfx("win");
@@ -243,7 +236,8 @@ async function bridge(lines, danceAll = true, recap) {
   const t0 = performance.now();
   if (danceAll) dance(lines[0][0]);
   // onCard: the line's words are on the recap card, so it is read from the card (lit) instead of a bubble
-  for (const [w, t, p, onCard] of lines) await say(w, t, { p, card: onCard && rc ? rc : null });
+  // show: what is on screen when it differs from what is said ("" = voice only), as in the dialogue sheet
+  for (const [w, t, p, onCard, show] of lines) await say(w, t, { p, card: onCard && rc ? rc : null, show });
   if (rc) { const left = 7 - (performance.now() - t0) / 1000; if (left > 0) await wait(left); uiOut(rc); } // time to read the card
   ["neel", "agni", "maya"].forEach((k) => { if (C[k].loop) { C[k].loop = null; pose(k, "idle"); } });
   closeBubble();
@@ -254,14 +248,14 @@ async function part1(start = 1) {
   clearUI();
   await setScene("hall", { quiet: true }); // the room steps back while the level is played
   setTint("rgba(255,150,70,.10)"); // early evening
-  partTitle("PART 1 OF 3", "Neel's Party List"); // the part sets up under the title card
+  partTitle("PART 1 OF 3", "Neel's Party List", "Let's work on Neel's party list"); // the part sets up under the title card
   await runPart1(start);
   setAnswer("");
   // the hall lights up
   const lights = img("de_string_lights", $("#Lmid"), { left: 500, top: 0, width: 1000 });
   gsap.from(lights, { y: -200, duration: 0.8, ease: "bounce.out", onComplete: () => lightsUp($("#Lmid"), 500, 0, 1000) });
   setDim(0, 1.2);
-  await bridge([["neel", "Thank you for helping me check my party list."], ["maya", "Great! Now you know that a number that can change is a <span class=v>variable</span>.", "happy", true], ["maya", "And a number that stays the same is a <span class=c>constant</span>.", "explain", true], ["agni", "Come on! Let's write the party plan!"]], true, RECAP.p1);
+  await bridge([["neel", "Thank you for helping me check my party list.", undefined, false, ""], ["agni", "Come on! Let's write the party plan now!", undefined, false, "Come on! Let's write the party plan!"]], true, RECAP.p1);
   hideChecklist();
 }
 async function part2(start = 1) {
@@ -278,6 +272,7 @@ async function part2(start = 1) {
   await bridge([["neel", "Yay! Good job. My party plan is ready!"]], false); // a standing pose: the "happy" one jumps
   // the plan the child wrote, on a scroll; Neel keeps it safe
   const sc = await planScroll();
+  await say("nar", "Well done! Here is Neel's Party Plan.");
   await say("neel", "This is our party plan. I will keep it safe until the replies come!");
   await sc.roll();
   closeBubble();
@@ -290,17 +285,17 @@ async function part3(start = 1) {
   await setScene("doors", { quiet: true });
   setDim(0, 0.01);
   setTint("rgba(20,30,120,.18)"); // deep night
-  partTitle("PART 3 OF 3", "Neel Decides");
+  partTitle("PART 3 OF 3", "Final Arrangements");
   await runPart3(start);
   setAnswer("");
   // "the plan still works" is said once, at the party, where the friends who came show it
-  await bridge([["neel", "Yay! Now I know exactly what we need!"]], false, RECAP.p3);
+  await bridge([["neel", "Yay! Now I know exactly what we need! Our plan worked very well!", undefined, false, ""], ["maya", "That is the magic of variables. m and d can be any number.", undefined, false, ""]], false);
   hideChecklist();
   await party();
 }
 
 // ---------- the party: the end of Part 3, around the table the child filled. The friends arrive now, once. ----------
-const PARTY_MON = [["gu_monster_green", 0], ["gu_monster_pink", 0], ["gu_monster_green", -50], ["gu_monster_pink", 40]]; // [art, hue shift]: no blue monster, it looks like a second Neel
+const PARTY_MON = [["gu_monster_green", 0], ["gu_monster_pink", 0], ["gu_monster_green", -50], ["gu_monster_pink", 40], ["gu_monster_green", 30], ["gu_monster_pink", -30]]; // [art, hue shift]: no blue monster, it looks like a second Neel
 const PARTY_DRA = ["gu_dragon_teal", "gu_dragon_red"];
 // outside Neel's house: the friends come up the path and knock, then the camera flies in through the round window
 // (the game opened on this house; now it comes back to it)
@@ -316,8 +311,8 @@ async function arrival(quick) {
   gsap.set(doorGlow, { opacity: 0 });
   sfx("knock");
   const said = say("nar", "It's party day! Knock knock! The friends are here!");
-  // 4 monsters and 7 dragons walk up the stone path to the door, getting smaller as they go, and step inside
-  const walkers = [...PARTY_MON.map(([a, h]) => [a, h]), ...Array.from({ length: 7 }, (_, i) => [PARTY_DRA[i % 2], 0])];
+  // 6 monsters and 4 dragons (m = 6, d = 4) walk up the stone path to the door, getting smaller as they go, and step inside
+  const walkers = [...PARTY_MON.map(([a, h]) => [a, h]), ...Array.from({ length: 4 }, (_, i) => [PARTY_DRA[i % 2], 0])];
   // along the stone path: from the front of the garden (big, close) up the steps to the door (small, far)
   const path = [[880, 880, 140], [600, 760, 96], [440, 640, 62]];
   const at = ([x, y, z]) => ({ left: x - z / 2, top: y - z, width: z, height: z });
@@ -357,10 +352,9 @@ async function party(opt = {}) {
   gsap.from(lights, { y: -200, duration: 0.8, ease: "bounce.out", onComplete: () => lightsUp(L, 500, 0, 1000, false) });
   img("de_bunting", L, { left: 640, top: 150, width: 720 });
   await trio("trioParty");
-  const sb = board();
   sfx("creak");
   // the guests come in through the doors and stand on the floor in loose groups, some nearer and some further back
-  // (nearer = lower and a little bigger), each with its shadow: 4 monsters on the left, 7 dragons on the right, all
+  // (nearer = lower and a little bigger), each with its shadow: 6 monsters on the left, 4 dragons on the right, all
   // apart enough to count, beside the table and clear of the friends in front
   const doorImg = [...$("#Lfar").querySelectorAll("img")].filter((i) => /p3_door/.test(i.src));
   doorImg.forEach((d) => (d.src = "assets/p3_door_open.webp"));
@@ -376,24 +370,15 @@ async function party(opt = {}) {
     gsap.from(g, { left: from.x - size / 2, top: from.y - size / 2, scale: 0.4, opacity: 0, duration: 0.6, delay: i * 0.12, ease: "power2.out" });
     return g;
   };
-  const MON_AT = [[72, 702, 96], [148, 650, 82], [226, 714, 98], [298, 660, 84]];   // [x, feet, size]
-  const DRA_AT = [[1212, 700, 90], [1270, 650, 78], [1328, 716, 94], [1386, 658, 80], [1444, 704, 90], [1502, 648, 78], [1556, 714, 92]];
+  const MON_AT = [[60, 704, 92], [112, 652, 78], [166, 718, 96], [220, 660, 80], [274, 708, 92], [328, 652, 78]];   // [x, feet, size]
+  const DRA_AT = [[1250, 700, 90], [1336, 652, 80], [1422, 714, 94], [1508, 658, 82]];
+  // the dialogue sheet: no m / d tiles and no counting lines at the party, the friends who came show it
   PARTY_MON.forEach(([a, h], i) => guest(a, h, ...MON_AT[i], DOOR_XY[0], i));
-  sb.flip("m", 4);
-  if (!quick) await say("neel", "Look! 4 of my monster friends are here!", { p: "happy" });
   DRA_AT.forEach((at, i) => guest(PARTY_DRA[i % 2], 0, ...at, DOOR_XY[2], i));
-  sb.flip("d", 7); // d is filled before Agni says it
-  if (!quick) {
-    await say("agni", "And 7 of my dragon friends are here too!", { p: "cheer" });
-    await say("neel", "My friends changed their minds, but our plan still worked!", { p: "happy" });
-    // m = 4 and d = 7 stay: these are the friends who came (Draft 3). The tiles only glow while Maya says it
-    gsap.fromTo(sb.el.children, { scale: 1 }, { scale: 1.12, yoyo: true, repeat: 5, duration: 0.4, ease: "sine.inOut" });
-    await say("maya", "That is because m and d can be any number. That is why we use variables. Well done!", { p: "celebrate" });
-    await say("neel", "Let's party!", { p: "happy" });
-  }
+  await wait(1.2);
+  if (!quick) await say("neel", "Let's party!", { p: "happy" });
   doorImg.forEach((d) => (d.src = "assets/p3_door_closed.webp"));
   closeBubble();
-  sb.hide(); // the narrator's line takes the top centre
   await wait(0.3);
   // everyone dances: one Neel in the middle, Agni and Maya beside him, the guests bounce in their places
   sfx("cheer");

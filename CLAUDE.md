@@ -10,11 +10,11 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
 
 ## Structure
 - src/main.js: flow (title → story at Neel's house → house map → rooms 1–3; room 3 ends with the party; no Play again button: the party stays the picture).
-  Script source of truth: the Game sheet (Neel's Night Party - Game.csv) plus the review notes
-  (Neels_Night_Party_Review_Notes.pdf); the Story sheet is the older draft. Review 2 (Nov 2026) changed lines in the
-  code, ahead of the sheet: the premise is "Neel has invited his friends, but the replies have not come yet" (Part 3's
-  knocks bring the replies), Part 1's dial demo, Part 2's plain words (tiles, Check, magic pot, plan, never spell/orb/
-  brew/cauldron/seal). Any other new line needs the sheet.
+  Script source of truth (Dec 2026): the designer's revised Dialogues sheet (Google Sheets). Column E = what is said
+  (the recording), F = what is on screen, G = what happens on screen; a struck-out row is not in the game; columns I–L
+  are stale. F empty with G "X speaking" = said only, no bubble (say(..., {show: ""})); F shorter than E = the bubble
+  shows F (say(..., {show: "…"})). Plain words from review 2 still hold (tiles, Check, magic pot, plan, never spell/orb/
+  brew/cauldron/seal). Any new line needs the sheet.
 - src/engine.js: 1600×900 scaled stage, 3-layer parallax, sprite-sheet characters,
   speech bubbles, stars/HUD, synth SFX, browser TTS, curtain scene transition
   (src/curtain.svg, imported as text; left/right/valance groups moved as 3 layers)
@@ -26,22 +26,31 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
 - src/part1.js: Friend Dial: turn the dial, watch the table, tap the Variable or Constant button (review 2: plain
   buttons, no jar or chest). Neel's party list (.plist) is introduced big in the middle, then stays top-right as the
   level's progress (current item lit, a checked one ticked with its word). The chalkboard has one board per word
-  (heading VARIABLE / CONSTANT): the meaning, then an example acted out under the words (example(): friends and cards,
+  (first "Variable and Constant", then VARIABLE / CONSTANT): the meaning, then an example acted out under the words (example(): friends and cards,
   or friends and one table; each step starts when the board writes its number, atWord). Then Maya shows the dial with
-  chairs (dialDemo; chairs are not on the list). The things on display stand on a small table (TB, two staggered rows
+  chairs (dialDemo; chairs are not on the list; said only, a hand on the dial), and the question card shows the rule
+  while Maya says it ("Number of things changes → Variable"). The things on display stand on a small table (TB, two staggered rows
   when there are more than 4). The dial's badge says its value in words ("4 friends"). The buttons open with the
-  question: the dial is optional ("Turn the dial to check"), never a gate; hint 2 still turns it to show the numbers
+  question: the dial is optional ("Turn the dial to check"), never a gate; hint 2 still turns it to show the numbers.
+  A right answer: the friend's praise is said aloud (it.right; the bubble shows it.rightShow), no Maya "Correct!"
 - src/part2.js: Write the Party Plan (build expressions from tiles: plain keys, m purple, d orange, numbers teal, signs
   gold; Check tests 3 values at once in the magic pot (the cauldron art) and the 3 result lines land
-  together; a right spell keeps its green ticks up 2 s before the praise; the 3rd wrong try puts the answer in the slot
-  as Maya starts saying it). Controls Maya talks about are on screen (locked) while she says it, in every part
-- src/part3.js: Magic Doors. Replies arrive as cards through the doors (no guests until the party). The plan's letters
+  together; a right spell keeps its green ticks up 2 s before the praise). The 3rd wrong try: Maya says the answer (no
+  bubble), then guide(q) points a hand at each tile of q.sol in turn (only that tile awake) and then at Check, and the
+  pot tests it; no praise after it. A right plan: the friend's praise said aloud with a bubble (common.js cheer()), then
+  Maya's "Correct! " + exp (said only, the plan glows; cups, candles, plates show it). Controls Maya talks about are on
+  screen (locked) while she says it, in every part
+- src/part3.js: Final Arrangements (the Magic Doors). m = 6 and d = 4 for all 7 questions (no "two friends said no",
+  no second dragon knock, no recount). Each question: the card's title ("Total number of chairs") and the plan bar, the
+  speaker's question read from the card, "Tap m to see the number!" said with a hand on the letter, "How many …?" said
+  (not for the chairs), the gems. Hints are [said, shown]: the bubble shows the short working ("m = 6", "6 + 1 = ?").
+  A right answer: the friend's praise with the number ("Yes! That is right. We will need 7 chairs!"); only the sweets add
+  Maya's "Correct! 3m means 3 × m not 36." (read from the card). Replies arrive as cards through the doors (no guests until the party). The plan's letters
   (.seal: a plain m or d in a dashed box, review 2) open one by one when tapped. Each question is solved on a chalkboard
   over the hall (BOARD: the plan's letters, answer gems, "x is not enough"
   for a wrong gem; the table never shows a wrong number). The empty table slides out while the board is up (it would cut it in half) and comes back as the board lifts (boardIn/boardOut); when solved the board lifts, the worked plan goes to the top
   and the things drop onto the table. They show only while they are talked about (hideGroups() at each question start):
-  their own question, a recount (restock() brings a hidden kind back before it changes: chairs, sweets, balloons after
-  Q6; plates, cushions after Q8) and the party. The string-light garland over the table is hung for the party only;
+  their own question and the party. The string-light garland over the table is hung for the party only;
   partyTable()/partyClear() for the party.
   Size: the table and its things are one group (tg), 1.3x from the table's feet and 60 px right while the level is played,
   1x at the party (BIG); the Part 3 speakers are 15% bigger (SPOTS.table, trioTable). A knock (knockDoor) slides the table
@@ -50,11 +59,9 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
   Chairs stand on the floor at the table's scale: the two end chairs on the floor halfway back (TB.foot - 24, 190 px
   tall), the rest behind the table so only their backrests show over the tabletop. Sweets/laddoo bowls in the gaps, low
   plate stacks in the middle, balloons high over the table ends, cushions front right. No count tags on the table: the
-  board and the worked plan show the numbers. During a knock,
-  "Tap the door!" sits above the door. When m or d changes, FORM works every group out
-  again and restock() moves/adds/removes things while a sheet line talks about the plan (after Q6: "Now m is 4…";
-  after Q8: Maya's "…The plan still works, even when the numbers change!"). No new lines beyond review 2's. Party: no tags,
-  m = 4 / d = 7 never change, guests stand in loose groups at different depths with shadows
+  board and the worked plan show the numbers. During a knock, "Tap the door!" sits above the door. Party: no tags, no
+  m / d tiles and no counting lines; the table is FORM at m = 6, d = 4 and 6 monsters and 4 dragons come (loose groups
+  at different depths with shadows); Neel's "Let's party!" and the narrator's last line
 - src/finale.js: Party Day shopping. Not in the current script, so it is out of the flow (no room 4)
 - src/map.js: level select (3 rooms, title fixed on screen) · src/qa.js: QA mode (press Q, or a #qa-p2-7 link);
   no badge or answer chip on screen (the Q panel shows the current answer); never remembered between visits
@@ -63,23 +70,25 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
   to his seat (main.js neelFromDoor), Agni and Maya arrive on theirs (trio({hold}) + entrance(k)); then the hall's
   "how many?" table (planTable: cake, plates, sweets, balloons, each with a ?, gone when Maya answers; the hall's fore
   layer is hidden for it), the letter m written plainly (review 2: no coin, no glow; common.js coin() is a plain
-  letter that rolls through numbers: story, m 6 → 4), doors that swing open with light (part3 knockDoor), the magic pot
+  letter that rolls through numbers in the story), doors that swing open with light (part3 knockDoor), the magic pot
   test show and gold-ink plan (part2 bubbleTest/spellWorks), the party list that ticks off (part1), the living map, and
   the arrival: friends walk up the path, the camera flies in through the round window to the party (main.js arrival()).
-- src/common.js: praise cues, idleWatch (open()/pause(): nudges only while answers are open and nobody speaks),
+- src/common.js: praise cues (praise(): cheer sound + pose; cheer(): that plus the praise line said aloud,
+  PRAISE_LINE), idleWatch (open()/pause(): nudges only while answers are open and nobody speaks),
   Party Plan scroll (dock/glow). No word clues card or word box (Draft 4): Maya says the clue word in her hint.
   No speaker names on the dialogue box (Draft 4): the bubble's tail shows who speaks. No "hear again" speaker and no
   "tap" label on any bubble or board (review 2): a tap still moves on. say(..., {voiceOnly: true}) plays a line with no
   words on screen (the opening narrator); without a recording, or if it won't play, the line is shown as usual
-- Dialogue trim (Nov 2026, designer review): one text source at a time. A line whose words are already on a card (the
-  question card in every part, the Part 2 lesson card, the glasses example, the Part 1 recap) is read from that card:
-  say(..., {card: el}) shows no bubble and lights the card (.reading). No bubble stays up once the child can answer
-  (Part 3 prompts are a .boardTip on the board). One praise per right answer: praise() is a cheer sound + pose, Maya's
-  "Correct!" is the only spoken well done. Explanations fade: an item with a `brief` gets it when answered first time,
-  the full `exp` after a slip or while the idea is new. A wrong-3 answer opens "Let's see it together." + exp. Hints that
-  say a clue word ("Extra" means add) get a stamp in the bubble (common.js clueStamp): extra → +. say({cut: true}):
-  camera cut-in with a beat of quiet on a mistake said aloud (Agni's "m is not a number", Neel's md and candles).
-  Listeners nod as a new speaker starts. "The plan still works" is said at the laddoos recount and the party only.
+- One text source at a time. A line whose words are already on a card (the question card in every part, the Part 2
+  lesson card, the glasses example, the title cards "Write the plan" / "m = 6" / "Find the exact number of things", the
+  story's Variable card) is read from that card: say(..., {card: el}) shows no bubble and lights the card (.reading).
+  say(..., {show}) (the sheet's column F): show: "" = said only, a string = the bubble shows that instead ("\n" breaks a
+  line); the recording is always of the full text. No bubble stays up once the child can answer (Part 3 prompts are a
+  .boardTip on the board). Wrong 1 shows "Try again." / "Oh oh! Try again." while the clue is said; wrong 3 says
+  "Let's see the answer together. …". Hints that say a clue word ("Extra" means add) get a stamp in the bubble
+  (common.js clueStamp) unless the bubble already says the rule. say({cut: true}): camera cut-in with a beat of quiet
+  (Agni's "m is not a number", Neel's md question). Listeners nod as a new speaker starts. partTitle(k, t, vo): vo is
+  said by the narrator under the title card (Part 1).
 - Dialogue (engine.js say()): lines are queued, never overlap; busy()/skipLine(); a bubble tap shows the whole line, the
   next tap moves on; into: el writes the words on a board (Part 1 chalkboard); onStart shows a board row with the line
   that says it, never before. partTitle() is not awaited: the part sets up under the card and its first line waits
@@ -133,8 +142,9 @@ Deploy: Vercel runs `npm run dist` (vercel.json), which builds and copies index.
 - No blue guest monster anywhere it could be read as a second Neel (gu_monster_blue).
 - Algebra letters look like a maths book: m and d in italic STIX Two Text (Google Fonts, with Baloo 2), 1.12em, everywhere
   (bubble chips, cards, the plan bar, tiles, the plan's letters, value pills); numbers and words stay Baloo 2.
-- Level ends: bridge(lines, dance, recap) shows a "What we learned" card on the left (RECAP in main.js, Parts 1 and 3;
-  Part 2 ends with the Party Plan scroll). On-screen text only, in the words the friends say.
+- Level ends: bridge(lines, dance, recap) shows a "We learned" card on the left (RECAP in main.js, Part 1 only;
+  Part 2 ends with the Party Plan scroll and the narrator's "Well done! Here is Neel's Party Plan."; Part 3 ends with
+  Neel's and Maya's lines, said only). A bridge line is [who, text, pose, onCard, show]. On-screen text only, in the words the friends say.
 - Keep the UI uncluttered and keep m purple / d orange everywhere. No panels behind controls (the action zone, the
   answer gems and the test rows have no frame; tips are text with a shadow); the question card
   is a plain rounded glass card; a control with nothing to do is hidden (undo with an empty spell).
